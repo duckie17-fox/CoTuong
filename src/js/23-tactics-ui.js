@@ -30,6 +30,7 @@ function openTactic(kind,key){
     <div class="lesson-foot"><button class="btn btn-outline" id="tacPrev" ${idx===0?'disabled':''}><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"></use></svg>Trước</button><span class="hint-text">${kind==='tac'?'Chiến thuật':'Tàn cuộc'} ${idx+1}/${list.length}</span><button class="btn btn-jade" id="tacNext" ${idx===list.length-1?'disabled':''}>Tiếp<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></button></div>`;
   const demo=Object.assign({}, it.demo, {hero: it.demo.hero ? it.demo.hero.map(h=>h.slice()) : undefined, mateIn: it.mateIn, result: it.result});
   initLessonDemo($('.lesson-demo-slot',$('#tacticContent')), demo);
+  { const ft=$('.lesson-foot',$('#tacticContent')), tx=$('.lesson-text',$('#tacticContent')); if(ft&&tx) tx.appendChild(ft); }
   $('#tacPrev').addEventListener('click',()=>openTactic(kind,list[idx-1].key));
   $('#tacNext').addEventListener('click',()=>openTactic(kind,list[idx+1].key));
   $('#tacticDetailCard').scrollIntoView({block:'start'});

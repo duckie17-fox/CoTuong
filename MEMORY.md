@@ -253,3 +253,9 @@
 
 ## 2026-10-13 — Đổi nhạc nền sang 'Vô Ưu Tịnh Độ' (ZenMusics), người dùng xác nhận ĐÃ ĐƯỢC PHÉP
 - Cắt 6 phút từ giây thứ 2 (file gốc 86 phút), mono 32kHz 40kbps, loudnorm, fade vào 3s/ra 5s → src/assets/nhac-nen.mp3 (1.8MB), thay bài Relax TMD cũ. Giữ nguyên tên tệp/cách phát (preload none, lặp, thiếu tệp thì tự tắt).
+
+## 2026-11-28 — Trang Sát cục/Chiến thuật/Tàn cuộc bị khuất đáy trên laptop cao ~944px (người dùng gửi ảnh)
+- Nguyên nhân: --lbw (cỡ bàn ở .lesson-body) trừ 270px chiều cao, nhưng tiêu đề + nút Danh sách + thẻ ví dụ + chú thích chiếm ~330px → chú thích/nút Làm lại/Xem lời giải và hàng Trước/Tiếp tụt dưới mép màn, phải cuộn.
+- Sửa: --lbw trừ 335px (đo: 1548×944, 1366×768, 1920×969 đều vừa một màn); hàng .lesson-foot (Trước/Tiếp) chuyển vào cuối .lesson-text bằng JS ở 21/22/23 (cột trái đang trống; điện thoại vẫn position:fixed dính đáy).
+- Gotcha: phần dính (sticky) của cột bàn không có tác dụng khi cột chữ ngắn hơn cột bàn — đừng trông cậy vào sticky để giữ bàn trong màn.
+- Gotcha: test cần `npm ci` (thiếu jsdom thì 11 test fail, không phải do code). Cổng đăng nhập bắt buộc server; khi đo bố cục bằng Playwright thì remove #authGate rồi gọi showTab('chienthuat'); openSatcuc(...).

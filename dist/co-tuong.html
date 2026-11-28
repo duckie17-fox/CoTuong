@@ -267,11 +267,12 @@ select.field, input.field{
 .lesson-body{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px;}
 /* Bài học: chữ bên trái, bàn cờ bên phải luôn đứng yên khi cuộn đọc (≥768px); điện thoại: bàn cờ lên trước */
 @media(min-width:768px){
-  .lesson-body{--lbw:max(320px, min(700px, 56vw, calc((100vh - 270px) / 1.12)));
+  .lesson-body{--lbw:max(320px, min(700px, 56vw, calc((100vh - 335px) / 1.12)));
     grid-template-columns:minmax(0,1fr) var(--lbw);align-items:start;gap:22px;}
   .lesson-body .lesson-text p,.lesson-body .lesson-text ul,.lesson-body .lesson-text ol{font-size:14.5px;line-height:1.6;}
   .lesson-body .lesson-text .lesson-head h3{font-size:18px;}
   .lesson-body .lesson-demos{min-width:0;}
+  .lesson-text > .lesson-foot{margin-top:18px;}
   .lesson-body .lesson-demos{position:sticky;top:calc(var(--sticky-top, 100px) + 12px);}
 }
 @media(max-width:767px){
@@ -6403,6 +6404,7 @@ function openEndgameTheory(key){
   initLessonDemo($('.lesson-demo-slot',$('#tacticContent')), {
     board, toMove:RED, mode:'endgame', result:it.result, defender:'engine', thinkMs:700,
     pv: it.position ? it.position.pv : undefined, caption });
+  { const ft=$('.lesson-foot',$('#tacticContent')), tx=$('.lesson-text',$('#tacticContent')); if(ft&&tx) tx.appendChild(ft); }
   $('#tacPrev').addEventListener('click',()=>openEndgameTheory(list[idx-1].key));
   $('#tacNext').addEventListener('click',()=>openEndgameTheory(list[idx+1].key));
   $('#tacticDetailCard').scrollIntoView({block:'start'});
@@ -6462,6 +6464,7 @@ function openSatcuc(key){
   });
   // một bàn tại một lúc: Ví dụ · Bài 1 · Bài 2 · Bài 3
   wireDemoTabs(host, slots, it.drills.map((d,i)=>i?'Bài '+i:'Ví dụ'));
+  { const ft=$('.lesson-foot',$('#tacticContent')), tx=$('.lesson-text',$('#tacticContent')); if(ft&&tx) tx.appendChild(ft); }
   $('#tacPrev').addEventListener('click',()=>openSatcuc(list[idx-1].key));
   $('#tacNext').addEventListener('click',()=>openSatcuc(list[idx+1].key));
   $('#tacticDetailCard').scrollIntoView({block:'start'});
@@ -6499,6 +6502,7 @@ function openTactic(kind,key){
     <div class="lesson-foot"><button class="btn btn-outline" id="tacPrev" ${idx===0?'disabled':''}><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-left"></use></svg>Trước</button><span class="hint-text">${kind==='tac'?'Chiến thuật':'Tàn cuộc'} ${idx+1}/${list.length}</span><button class="btn btn-jade" id="tacNext" ${idx===list.length-1?'disabled':''}>Tiếp<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></button></div>`;
   const demo=Object.assign({}, it.demo, {hero: it.demo.hero ? it.demo.hero.map(h=>h.slice()) : undefined, mateIn: it.mateIn, result: it.result});
   initLessonDemo($('.lesson-demo-slot',$('#tacticContent')), demo);
+  { const ft=$('.lesson-foot',$('#tacticContent')), tx=$('.lesson-text',$('#tacticContent')); if(ft&&tx) tx.appendChild(ft); }
   $('#tacPrev').addEventListener('click',()=>openTactic(kind,list[idx-1].key));
   $('#tacNext').addEventListener('click',()=>openTactic(kind,list[idx+1].key));
   $('#tacticDetailCard').scrollIntoView({block:'start'});

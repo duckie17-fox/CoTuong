@@ -1,10 +1,10 @@
-# STATE — cập nhật lần cuối: 2026-10-13
+# STATE — cập nhật lần cuối: 2026-11-28
 
 ## Đang làm
-PR #8–#14 đã merge (#14: nhạc nền Vô Ưu Tịnh Độ, 2392634); chờ deploy xanh.
+Sửa bố cục trang Sát cục/Chiến thuật/Tàn cuộc bị khuất đáy ở màn laptop ~944px cao: đã sửa + build + test xanh, chưa push/deploy.
 
 ## Next step
-- Chờ góp ý tiếp.
+- Push nhánh claude/wonderful-babbage-sghdn6, chờ người dùng xác nhận trên máy thật.
 
 ## Blocker
 - Không.

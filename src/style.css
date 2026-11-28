@@ -258,11 +258,12 @@ select.field, input.field{
 .lesson-body{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px;}
 /* Bài học: chữ bên trái, bàn cờ bên phải luôn đứng yên khi cuộn đọc (≥768px); điện thoại: bàn cờ lên trước */
 @media(min-width:768px){
-  .lesson-body{--lbw:max(320px, min(700px, 56vw, calc((100vh - 270px) / 1.12)));
+  .lesson-body{--lbw:max(320px, min(700px, 56vw, calc((100vh - 335px) / 1.12)));
     grid-template-columns:minmax(0,1fr) var(--lbw);align-items:start;gap:22px;}
   .lesson-body .lesson-text p,.lesson-body .lesson-text ul,.lesson-body .lesson-text ol{font-size:14.5px;line-height:1.6;}
   .lesson-body .lesson-text .lesson-head h3{font-size:18px;}
   .lesson-body .lesson-demos{min-width:0;}
+  .lesson-text > .lesson-foot{margin-top:18px;}
   .lesson-body .lesson-demos{position:sticky;top:calc(var(--sticky-top, 100px) + 12px);}
 }
 @media(max-width:767px){
