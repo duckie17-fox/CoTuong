@@ -266,3 +266,10 @@
 - Gotcha: .play-layout cho bàn span 40 hàng; đổi sang span 5 thì chiều cao bàn bị chia đều vào các hàng cột phải (giãn khoảng cách) → phải thêm grid-template-rows:repeat(4,min-content) minmax(0,1fr) và align-self:start cho side-panel (chỉ trong #aiReviewCard).
 - Hằng số 480px = chiều cao các phần phía trên khung giải thích trong cột phải (bước, thanh nút, biểu đồ, Thêm, tab) — nếu thêm/bớt phần ở cột phải thì chỉnh lại.
 - Chưa làm: điện thoại/máy tính bảng (<900px) giữ nguyên (bảng phụ nằm dưới bàn, cuộn trang như cũ). Đo bằng ván mẫu test/fixtures/review-game.json: addInitScript đặt localStorage xq_ai_history, remove #authGate, showTab('may'); openReview(loadHistory()[0]); reviewGo(reviewErrors()[0].k).
+
+## 2026-11-29 — Rà soát lỗi tương tự (bàn cờ trôi mất khi cuộn) trên mọi màn có bàn cờ
+- Đo bằng Playwright ở 1386×942, 1366×650, 1920×969, 1024×768, 900×700. Lỗi thật: Ván danh thủ (cột giải thích nước ~23 cao 611px → layout 1294px, bàn mất khi cuộn) và biên bản (.movelog cố định 520px) ở màn thấp ≤~700px (đấu máy, khai cuộc, trainer, phòng Sa trường dùng chung .play-layout).
+- Sửa chung (src/style.css, ≥900px): .play-layout > .play-board > .board-shell sticky; .side-pane[explain] max-height theo 100vh − sticky-top − var(--side-above,480px) (đặt #masterCard{--side-above:400px}); .play-side .movelog max-height = min(520px, max(160px, 100vh − sticky-top − 310px)).
+- KHÔNG phải lỗi: Khai cuộc cuộn dài vì dưới bàn còn mục tóm tắt + thông tin + nút 'Tự đi lại' (trainer-cta) — bàn rời màn khi cuộn tới đó là đúng. Học luật đã có sticky riêng (.lesson-demos).
+- Chưa kiểm chứng: phòng Sa trường (cần server, mạng chặn) — chỉ suy từ CSS dùng chung với đấu máy. Điện thoại/tablet dọc (<900px) giữ nguyên (bảng phụ nằm dưới bàn).
+- Gotcha: span 40 hàng của bàn cờ trong .play-layout khiến cột phải dài có ~390px trống cuối (khoảng cách hàng); đã né cho #aiReviewCard bằng span 5 + hàng cuối 1fr.
