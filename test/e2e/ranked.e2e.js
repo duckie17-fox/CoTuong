@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const { start } = require('../../tools/online-dev-server');
 
-const { PAGE, chromiumPath, registerUI } = require('./helpers');
+const { PAGE, chromiumPath, registerUI, reloadKeepingStorage } = require('./helpers');
 async function clickSq(page, r, c) {
   const flipped = await page.evaluate(() => Online.state.widget.isFlipped());
   const box = await (await page.$('#olBoard svg')).boundingBox();
@@ -58,7 +58,7 @@ test('đấu xếp hạng: ghép hai người; một mình thì ghép máy, đ�
     if (you === 'red') { await clickSq(C, 6, 0); await clickSq(C, 5, 0); } else { await clickSq(C, 3, 0); await clickSq(C, 4, 0); }
     await C.waitForFunction(n => Online.state.room.moves.length === n + 2, n0, { timeout: 15000 });   // máy đáp lại
     // tải lại trang giữa ván → vào tiếp
-    await C.reload();
+    await reloadKeepingStorage(C);
     await C.click('.zone-btn[data-zone="satruong"]');
     await C.waitForSelector('[data-resume]');
     const oldId = await C.evaluate(() => document.querySelector('[data-resume]').dataset.resume);
