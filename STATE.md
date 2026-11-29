@@ -1,10 +1,10 @@
-# STATE — cập nhật lần cuối: 2026-11-28
+# STATE — cập nhật lần cuối: 2026-11-29
 
 ## Đang làm
-Sửa bố cục trang Sát cục/Chiến thuật/Tàn cuộc bị khuất đáy ở màn laptop ~944px cao: đã sửa + build + test xanh, chưa push/deploy.
+PR #17 (nhánh claude/wonderful-babbage-sghdn6): sửa 2 lỗi bố cục — (1) trang Sát cục/Chiến thuật/Tàn cuộc khuất đáy, (2) Phân tích ván: cuộn đọc giải thích làm mất bàn cờ. Cả hai đã build + test xanh, chờ người dùng xác nhận trên máy thật rồi merge.
 
 ## Next step
-- Push nhánh claude/wonderful-babbage-sghdn6, chờ người dùng xác nhận trên máy thật.
+- Người dùng thử trên máy thật; merge PR #17 khi ổn.
 
 ## Blocker
 - Không.

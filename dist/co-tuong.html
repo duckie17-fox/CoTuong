@@ -902,6 +902,12 @@ body.gated{overflow:hidden;}
   /* cỡ bàn theo chiều cao màn: bàn (tỉ lệ ~1:1.1) vừa khít dưới thanh trên đang dính */
   .play-layout{--bw:max(420px, min(880px, calc((100vh - var(--sticky-top, 100px) - 30px) / 1.1)));grid-template-columns:minmax(0,var(--bw)) 320px;justify-content:center;column-gap:24px;}
   .play-layout .board-shell{max-width:var(--bw);}
+  /* Phân tích ván: bàn cờ đứng yên (dính dưới thanh trên); lời giải thích dài tự cuộn trong khung
+     → vừa một màn hình, nút Lỗi trước/tiếp không trôi mất, không phải cuộn trang làm mất bàn cờ */
+  #aiReviewCard .play-layout > .play-board > .board-shell{grid-row:1 / span 5;position:sticky;top:calc(var(--sticky-top, 100px) + 10px);}
+  #aiReviewCard .play-layout{grid-template-rows:repeat(4,min-content) minmax(0,1fr);}
+  #aiReviewCard .play-layout > .side-panel{align-self:start;}
+  #aiReviewCard .side-pane[data-side-pane="explain"]{max-height:max(200px, calc(100vh - var(--sticky-top, 100px) - 480px));overflow-y:auto;overscroll-behavior:contain;}
 }
 
 /* ---------- Nền: điểm nhấn nhẹ kiểu cờ thủ — dấu vị trí quân như trên bàn cờ, mây cát tường ở hai góc ---------- */

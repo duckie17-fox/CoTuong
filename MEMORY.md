@@ -259,3 +259,10 @@
 - Sửa: --lbw trừ 335px (đo: 1548×944, 1366×768, 1920×969 đều vừa một màn); hàng .lesson-foot (Trước/Tiếp) chuyển vào cuối .lesson-text bằng JS ở 21/22/23 (cột trái đang trống; điện thoại vẫn position:fixed dính đáy).
 - Gotcha: phần dính (sticky) của cột bàn không có tác dụng khi cột chữ ngắn hơn cột bàn — đừng trông cậy vào sticky để giữ bàn trong màn.
 - Gotcha: test cần `npm ci` (thiếu jsdom thì 11 test fail, không phải do code). Cổng đăng nhập bắt buộc server; khi đo bố cục bằng Playwright thì remove #authGate rồi gọi showTab('chienthuat'); openSatcuc(...).
+
+## 2026-11-29 — Phân tích ván: cuộn đọc giải thích làm mất bàn cờ (người dùng gửi ảnh, màn ~1386×942)
+- Nguyên nhân: #reviewDetail (khung Giải thích) cao ~1500px nên phải cuộn cả trang; bàn cờ (cột trái của .play-layout) không dính → trôi mất.
+- Sửa (src/style.css, trong @media ≥900px): bàn cờ review position:sticky dưới thanh trên; .side-pane[explain] có max-height = 100vh − sticky-top − 480px (tối thiểu 200px) + overflow-y:auto → cột phải vừa một màn hình, nút Lỗi trước/tiếp không trôi.
+- Gotcha: .play-layout cho bàn span 40 hàng; đổi sang span 5 thì chiều cao bàn bị chia đều vào các hàng cột phải (giãn khoảng cách) → phải thêm grid-template-rows:repeat(4,min-content) minmax(0,1fr) và align-self:start cho side-panel (chỉ trong #aiReviewCard).
+- Hằng số 480px = chiều cao các phần phía trên khung giải thích trong cột phải (bước, thanh nút, biểu đồ, Thêm, tab) — nếu thêm/bớt phần ở cột phải thì chỉnh lại.
+- Chưa làm: điện thoại/máy tính bảng (<900px) giữ nguyên (bảng phụ nằm dưới bàn, cuộn trang như cũ). Đo bằng ván mẫu test/fixtures/review-game.json: addInitScript đặt localStorage xq_ai_history, remove #authGate, showTab('may'); openReview(loadHistory()[0]); reviewGo(reviewErrors()[0].k).
