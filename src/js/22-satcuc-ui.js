@@ -49,6 +49,7 @@ function openSatcuc(key){
   });
   // một bàn tại một lúc: Ví dụ · Bài 1 · Bài 2 · Bài 3
   wireDemoTabs(host, slots, it.drills.map((d,i)=>i?'Bài '+i:'Ví dụ'));
+  { const ft=$('.lesson-foot',$('#tacticContent')), tx=$('.lesson-text',$('#tacticContent')); if(ft&&tx) tx.appendChild(ft); }
   $('#tacPrev').addEventListener('click',()=>openSatcuc(list[idx-1].key));
   $('#tacNext').addEventListener('click',()=>openSatcuc(list[idx+1].key));
   $('#tacticDetailCard').scrollIntoView({block:'start'});

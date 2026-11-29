@@ -1,10 +1,10 @@
-# STATE — cập nhật lần cuối: 2026-10-27
+# STATE — cập nhật lần cuối: 2026-11-29
 
 ## Đang làm
-Đã sửa cả 14 mục review UX (docs/ux-review-2026-10-24.md) trên nhánh claude/cotuong-ux-review-p2h9mh; unit 84/84 + e2e 6/6 xanh, đã push.
+PR #16 (review UX, 14 mục) đã merge vào main. PR #17 (bố cục: bàn cờ không khuất/không trôi khi cuộn ở Sát cục, Chiến thuật, Tàn cuộc, Phân tích ván, Ván danh thủ, đấu máy…) đã gộp main, build + test lại, chờ merge.
 
 ## Next step
-- Chờ người dùng xem; muốn lên bản web thì tạo PR → merge.
+- Người dùng thử trên máy thật sau khi deploy; chờ góp ý tiếp.
 
 ## Blocker
 - Không.

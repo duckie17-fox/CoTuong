@@ -68,6 +68,7 @@ function openEndgameTheory(key){
   initLessonDemo($('.lesson-demo-slot',$('#tacticContent')), {
     board, toMove:RED, mode:'endgame', result:it.result, defender:'engine', thinkMs:700,
     pv: it.position ? it.position.pv : undefined, caption });
+  { const ft=$('.lesson-foot',$('#tacticContent')), tx=$('.lesson-text',$('#tacticContent')); if(ft&&tx) tx.appendChild(ft); }
   $('#tacPrev').addEventListener('click',()=>openEndgameTheory(list[idx-1].key));
   $('#tacNext').addEventListener('click',()=>openEndgameTheory(list[idx+1].key));
   $('#tacticDetailCard').scrollIntoView({block:'start'});

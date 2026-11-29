@@ -254,6 +254,26 @@
 ## 2026-10-13 — Đổi nhạc nền sang 'Vô Ưu Tịnh Độ' (ZenMusics), người dùng xác nhận ĐÃ ĐƯỢC PHÉP
 - Cắt 6 phút từ giây thứ 2 (file gốc 86 phút), mono 32kHz 40kbps, loudnorm, fade vào 3s/ra 5s → src/assets/nhac-nen.mp3 (1.8MB), thay bài Relax TMD cũ. Giữ nguyên tên tệp/cách phát (preload none, lặp, thiếu tệp thì tự tắt).
 
+## 2026-11-28 — Trang Sát cục/Chiến thuật/Tàn cuộc bị khuất đáy trên laptop cao ~944px (người dùng gửi ảnh)
+- Nguyên nhân: --lbw (cỡ bàn ở .lesson-body) trừ 270px chiều cao, nhưng tiêu đề + nút Danh sách + thẻ ví dụ + chú thích chiếm ~330px → chú thích/nút Làm lại/Xem lời giải và hàng Trước/Tiếp tụt dưới mép màn, phải cuộn.
+- Sửa: --lbw trừ 335px (đo: 1548×944, 1366×768, 1920×969 đều vừa một màn); hàng .lesson-foot (Trước/Tiếp) chuyển vào cuối .lesson-text bằng JS ở 21/22/23 (cột trái đang trống; điện thoại vẫn position:fixed dính đáy).
+- Gotcha: phần dính (sticky) của cột bàn không có tác dụng khi cột chữ ngắn hơn cột bàn — đừng trông cậy vào sticky để giữ bàn trong màn.
+- Gotcha: test cần `npm ci` (thiếu jsdom thì 11 test fail, không phải do code). Cổng đăng nhập bắt buộc server; khi đo bố cục bằng Playwright thì remove #authGate rồi gọi showTab('chienthuat'); openSatcuc(...).
+
+## 2026-11-29 — Phân tích ván: cuộn đọc giải thích làm mất bàn cờ (người dùng gửi ảnh, màn ~1386×942)
+- Nguyên nhân: #reviewDetail (khung Giải thích) cao ~1500px nên phải cuộn cả trang; bàn cờ (cột trái của .play-layout) không dính → trôi mất.
+- Sửa (src/style.css, trong @media ≥900px): bàn cờ review position:sticky dưới thanh trên; .side-pane[explain] có max-height = 100vh − sticky-top − 480px (tối thiểu 200px) + overflow-y:auto → cột phải vừa một màn hình, nút Lỗi trước/tiếp không trôi.
+- Gotcha: .play-layout cho bàn span 40 hàng; đổi sang span 5 thì chiều cao bàn bị chia đều vào các hàng cột phải (giãn khoảng cách) → phải thêm grid-template-rows:repeat(4,min-content) minmax(0,1fr) và align-self:start cho side-panel (chỉ trong #aiReviewCard).
+- Hằng số 480px = chiều cao các phần phía trên khung giải thích trong cột phải (bước, thanh nút, biểu đồ, Thêm, tab) — nếu thêm/bớt phần ở cột phải thì chỉnh lại.
+- Chưa làm: điện thoại/máy tính bảng (<900px) giữ nguyên (bảng phụ nằm dưới bàn, cuộn trang như cũ). Đo bằng ván mẫu test/fixtures/review-game.json: addInitScript đặt localStorage xq_ai_history, remove #authGate, showTab('may'); openReview(loadHistory()[0]); reviewGo(reviewErrors()[0].k).
+
+## 2026-11-29 — Rà soát lỗi tương tự (bàn cờ trôi mất khi cuộn) trên mọi màn có bàn cờ
+- Đo bằng Playwright ở 1386×942, 1366×650, 1920×969, 1024×768, 900×700. Lỗi thật: Ván danh thủ (cột giải thích nước ~23 cao 611px → layout 1294px, bàn mất khi cuộn) và biên bản (.movelog cố định 520px) ở màn thấp ≤~700px (đấu máy, khai cuộc, trainer, phòng Sa trường dùng chung .play-layout).
+- Sửa chung (src/style.css, ≥900px): .play-layout > .play-board > .board-shell sticky; .side-pane[explain] max-height theo 100vh − sticky-top − var(--side-above,480px) (đặt #masterCard{--side-above:400px}); .play-side .movelog max-height = min(520px, max(160px, 100vh − sticky-top − 310px)).
+- KHÔNG phải lỗi: Khai cuộc cuộn dài vì dưới bàn còn mục tóm tắt + thông tin + nút 'Tự đi lại' (trainer-cta) — bàn rời màn khi cuộn tới đó là đúng. Học luật đã có sticky riêng (.lesson-demos).
+- Chưa kiểm chứng: phòng Sa trường (cần server, mạng chặn) — chỉ suy từ CSS dùng chung với đấu máy. Điện thoại/tablet dọc (<900px) giữ nguyên (bảng phụ nằm dưới bàn).
+- Gotcha: span 40 hàng của bàn cờ trong .play-layout khiến cột phải dài có ~390px trống cuối (khoảng cách hàng); đã né cho #aiReviewCard bằng span 5 + hàng cuối 1fr.
+
 ## 2026-10-27 — Sửa 14 mục review UX (docs/ux-review-2026-10-24.md, người dùng: "Fix tất cả")
 - **Bỏ cổng bắt buộc đăng nhập** (người dùng chốt, thay quyết định "Bắt buộc đăng nhập" ngày 2026-10-08): học + đấu máy dùng không cần tài khoản,
   tiến độ lưu trên máy; chỉ Đấu người / Bạn bè / Xếp hạng cần đăng nhập. Đăng nhập sau thì dùng cơ chế gộp tiến độ sẵn có.
