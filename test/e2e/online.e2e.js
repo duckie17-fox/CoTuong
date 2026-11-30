@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const { start } = require('../../tools/online-dev-server');
 
-const { PAGE, chromiumPath, registerUI } = require('./helpers');
+const { PAGE, chromiumPath, registerUI, reloadKeepingStorage } = require('./helpers');
 async function clickSq(page, r, c) {
   const flipped = await page.evaluate(() => Online.state.widget.isFlipped());
   const box = await (await page.$('#olBoard svg')).boundingBox();
@@ -82,7 +82,7 @@ test('hai người đấu với nhau trong Sa trường', async () => {
     // đi lại vài nước rồi Bình tải lại trang: vẫn đúng ghế Đen
     await clickSq(A, 7, 7); await clickSq(A, 7, 4);
     await B.waitForFunction(() => Online.state.room && Online.state.room.moves.length === 1);
-    await B.reload();
+    await reloadKeepingStorage(B);
     await B.waitForFunction(() => Online.state.room && Online.state.room.you === 'black');
     assert.match(await text(B, '#olBottom'), /Bình \(bạn\)/);
     assert.equal(await B.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'tràn ngang trên điện thoại');

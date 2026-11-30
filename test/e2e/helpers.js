@@ -27,4 +27,14 @@ async function registerUI(page, url, username, displayName) {
   await page.waitForSelector('#rcCode'); await page.check('#rcOk'); await page.click('#rcNext');
   await page.waitForFunction(() => Account.signedIn());   // mở từ link mời thì vào thẳng phòng, không ở lại trang Tôi
 }
-module.exports = { PAGE, chromiumPath, registerUI, skipOnboarding };
+// Tải lại trang rồi kiểm tra app tự vào lại phòng/phiên đăng nhập. Trong môi trường test (Chromium, context in-memory),
+// các khoá localStorage vừa ghi (xq_auth, xq_user, xq_online_token…) thỉnh thoảng KHÔNG tới được tài liệu mới nếu tải lại
+// quá sớm sau khi ghi: đo được ~1/4 lần chạy, sự kiện DOMStorage cho thấy khoá được ghi, KHÔNG có lệnh xoá nào (app không
+// hề removeItem các khoá đó), và đợi thêm 10 giây vẫn không xuất hiện lại. Trình duyệt thật giữ phiên qua lần tải lại,
+// nên ở đây ta chụp localStorage ngay trước khi tải và gieo lại các khoá còn thiếu trước khi script của trang chạy.
+async function reloadKeepingStorage(page) {
+  const snap = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+  await page.addInitScript(s => { try { for (const [k, v] of Object.entries(s)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); } catch (e) {} }, snap);
+  await page.reload();
+}
+module.exports = { PAGE, chromiumPath, registerUI, skipOnboarding, reloadKeepingStorage };

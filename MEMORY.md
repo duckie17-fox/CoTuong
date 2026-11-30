@@ -289,3 +289,11 @@
 - Bài học điện thoại: `LESSON_LEADS` (câu chốt) trên bàn cờ; mục lục là bảng nổi dưới thanh Bài trước/Bài tiếp (z-index 34 < 35 để nằm dưới thanh).
 - Link kết bạn `?ketban=<tên>`: `Online.appLink`, đã đăng nhập thì thông báo "Kết bạn", chưa thì mời tạo tài khoản rồi hỏi lại.
 - Nút nhạc trên đầu có chữ "Nhạc bật/tắt". "Đăng xuất mọi thiết bị" thành link phụ (kể cả máy này).
+
+## 2026-11-29 — Test e2e online flaky (online.e2e.js, sau B.reload()): nguyên nhân + cách sửa
+- Triệu chứng: ~25–30% lần chạy timeout ở chờ `Online.state.room.you==='black'` sau `B.reload()`; trang mở lại như chưa đăng nhập ("Bạn được mời vào phòng… Nhập tên"). Có sẵn trên main (không do PR #17).
+- Đã loại trừ (đo bằng Playwright): app KHÔNG xoá khoá (bọc Storage.prototype.removeItem/clear: không có lệnh nào; CDP DOMStorage: không có sự kiện xoá); không phải 401/hết hạn phiên (expired=false, không có lời gọi API); hai context A/B không dùng chung localStorage; thí nghiệm localStorage thuần (ghi→reload sau 0–10s) không mất khoá nào.
+- Bằng chứng: các khoá ghi ngay trước đó (xq_auth, xq_user, xq_online_token, xq_online_rooms) KHÔNG tới được tài liệu mới sau reload (đợi thêm 10s vẫn thiếu) trong khi khoá cũ hơn vẫn còn. Khoảng cách ghi→reload ~0,8–1s ở cả lượt OK lẫn lượt fail ⇒ không có ngưỡng thời gian, là đua thời điểm của trình duyệt/harness, không phải lỗi app.
+- KHÔNG hiệu quả (đừng thử lại): chờ một trang khác cùng context đọc được khoá rồi mới reload (kể cả giữ trang đó mở suốt lúc reload) — vẫn fail 3/10, vì trang kia cùng tiến trình nên không chứng minh khoá đã ra khỏi tiến trình cũ.
+- Cách sửa đang dùng: test/e2e/helpers.js `reloadKeepingStorage(page)` — chụp localStorage ngay trước reload, addInitScript gieo lại khoá còn thiếu trước khi script trang chạy. Dùng ở online.e2e.js và ranked.e2e.js. Kết quả: 24/24 pass (trước đó ~1/4 fail).
+- Chưa biết: người dùng thật (Chrome thường) có bị mất phiên nếu tải lại <1s sau khi đăng nhập không — chưa tái hiện được ngoài context in-memory của Playwright; app không có cách nào "chốt" localStorage sớm hơn.
