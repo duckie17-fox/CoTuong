@@ -264,3 +264,11 @@
 - Trong app "máy" = đối thủ máy tính → KHÔNG đặt nhãn kiểu "Theo máy" cho giao diện (đổi thành "Theo thiết bị").
 - Thống nhất: nút bắt đầu ván với máy từ một thế luôn là "Đấu với máy từ thế này" (reviewPlayBtn trước đó là "Chơi lại từ thế này"). Nút phải có danh từ rõ: "Vào phòng", "Nhập tiến độ", "Danh sách chiến thuật".
 - Giữ nguyên có chủ ý: chính tả "Huỷ/hoà/Xoá" (cả app dùng một kiểu), "Đi lại" (thuật ngữ cờ = xin đi lại/takeback), "Lỗi tiếp theo (2/5)" trong khung chi tiết (có bộ đếm) so với "Lỗi tiếp" trên thanh nút hẹp.
+
+## 2026-12-06 — Rà Phân tích ván sau một ván chơi hết (3 ván thử, Đỏ = máy cấp 2 giả người, Đen = cấp 4)
+- ĐÃ SỬA: .tl-body (danh sách tổng quan) là flex column nên nhãn xếp loại (Đáng ngờ / Sai lầm…) bị kéo thành thanh dài với độ rộng lộn xộn → thêm align-items:flex-start.
+- CHƯA SỬA, chờ người dùng quyết:
+  1) Độ chính xác bị thổi phồng khi đã thua: 86% / 91% / 91% dù Thua bằng chiếu bí, vì sau khi đã bị thế thua hẳn, các nước còn lại gần như không mất điểm (đường thế cờ nằm sát đáy). Hiện chỉ có 1 dòng giải thích "nhiều nước tốt dồn lại" trong Nhận xét cả ván (13-review.js ~241), chưa đúng nguyên nhân. Hướng: tính độ chính xác chỉ tới khi thế cờ còn cứu được, hoặc hiển thị kèm "tính đến nước X".
+  2) "Lỗi đắt nhất" có lúc chỉ xếp "Đáng ngờ" (ván 1: nước 38 X2-3, gắn "bước ngoặt") trong khi có 3 nước "Sai lầm nặng" → mâu thuẫn nhãn. Xảy ra khi thế đã thua (classifyPly nén điểm). Lời giải thích của nước đó cũng không nhắc nguy cơ bị chiếu bí.
+  3) Ký hiệu "Xt-4", "Xt.1", "Xt.2" (Xe trước) xuất hiện trong chuỗi "Máy có thể đáp lại" mà không giải thích ở chỗ đó; ngoài ra "nước chuyển quân thầm lặng" nghe gượng (gợi ý: "nước đi chậm: không ăn, không chiếu, chưa tạo đe doạ").
+- Ngoài ra: Tổng kết và Nhận xét cả ván lặp nguyên "Thói quen cần luyện" (2 chỗ cùng nội dung).

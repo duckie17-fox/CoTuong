@@ -1,7 +1,7 @@
 # STATE — cập nhật lần cuối: 2026-12-06
 
 ## Đang làm
-Bản máy tính full chiều ngang + chữ phân tích to hơn; rà wording nút (5 nhãn đổi). Đã commit, chờ người dùng xem.
+Đã rà nội dung Phân tích ván sau một ván chơi hết (sửa nhãn xếp loại bị kéo dài thành thanh). Còn 3 điểm nội dung chờ người dùng quyết (xem MEMORY 2026-12-06).
 
 ## Next step
 - Chờ góp ý tiếp.
