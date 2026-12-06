@@ -259,3 +259,8 @@
 - Sửa (src/style.css, ≥900px): max-width:none, lề --pg:clamp(24px,3vw,64px); cột bảng phụ minmax(340px,560px) → 400–640px (≥1500) → 440–780px (≥1900); chữ review-detail 16,5/18/19px, side-tab, movelog, rv-sum to hơn theo cỡ màn.
 - Bàn cờ vẫn bị giới hạn theo chiều cao màn (--bw ≤ 880px) nên màn 2560 vẫn còn khoảng trống hai bên cụm bàn+bảng (căn giữa) — chủ ý, KHÔNG kéo bàn cờ quá chiều cao màn.
 - Thử ảnh chụp bằng playwright: đăng ký qua registerUI (tên đăng nhập ≥ ~5 ký tự, 'v1' bị từ chối); mở phân tích bằng openReview(gameToRecord()) vì nút #aiReviewBtn ẩn khi ván chưa kết thúc.
+
+## 2026-12-06 — Rà wording nút bấm
+- Trong app "máy" = đối thủ máy tính → KHÔNG đặt nhãn kiểu "Theo máy" cho giao diện (đổi thành "Theo thiết bị").
+- Thống nhất: nút bắt đầu ván với máy từ một thế luôn là "Đấu với máy từ thế này" (reviewPlayBtn trước đó là "Chơi lại từ thế này"). Nút phải có danh từ rõ: "Vào phòng", "Nhập tiến độ", "Danh sách chiến thuật".
+- Giữ nguyên có chủ ý: chính tả "Huỷ/hoà/Xoá" (cả app dùng một kiểu), "Đi lại" (thuật ngữ cờ = xin đi lại/takeback), "Lỗi tiếp theo (2/5)" trong khung chi tiết (có bộ đếm) so với "Lỗi tiếp" trên thanh nút hẹp.
