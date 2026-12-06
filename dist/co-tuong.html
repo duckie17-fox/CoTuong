@@ -886,8 +886,12 @@ body.gated{overflow:hidden;}
 /* ---------- Bản máy tính: bàn cờ lớn hơn ---------- */
 @media(min-width:900px){
   .play-layout .board-card{padding:10px;}
-  .app-main{max-width:1180px;}
-  .topbar,.tabs{max-width:1180px;}
+  /* Toàn chiều ngang: bỏ khung cố định, chỉ chừa lề co giãn theo cỡ màn */
+  :root{--pg:clamp(24px, 3vw, 64px);}
+  .app-main,.topbar,.tabs{max-width:none;}
+  .app-main{padding-inline:var(--pg);}
+  .topbar{padding-inline:var(--pg);}
+  .tabs{padding-inline:calc(var(--pg) - 6px);}
 }
 /* Máy tính: bàn cờ chiếm cột trái trọn chiều cao; thanh người chơi, nút, trạng thái và bảng phụ dồn sang cột phải */
 @media(min-width:900px){
@@ -899,7 +903,7 @@ body.gated{overflow:hidden;}
   .play-layout > .play-board > .board-toolbar{margin-top:0;justify-content:flex-start;}
   .play-layout > .play-board > .board-caption{margin-top:0;text-align:left;}
   /* cỡ bàn theo chiều cao màn: bàn (tỉ lệ ~1:1.1) vừa khít dưới thanh trên đang dính */
-  .play-layout{--bw:max(420px, min(880px, calc((100vh - var(--sticky-top, 100px) - 30px) / 1.1)));grid-template-columns:minmax(0,var(--bw)) 320px;justify-content:center;column-gap:24px;}
+  .play-layout{--bw:max(420px, min(880px, calc((100vh - var(--sticky-top, 100px) - 30px) / 1.1)));grid-template-columns:minmax(0,var(--bw)) minmax(340px, 560px);justify-content:center;column-gap:clamp(24px, 2.5vw, 48px);}
   .play-layout .board-shell{max-width:var(--bw);}
 }
 
@@ -1050,8 +1054,33 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
 @media (min-width:900px){ #aiSetupCard .setup-field, #aiSetupCard #aiStartBtn{max-width:620px;} #aiSetupCard .seg-radio{display:flex;} #aiSetupCard .seg-radio label{flex:1;text-align:center;} }
 /* Màn lớn: nới khung để bàn cờ to theo chiều cao màn, bảng phụ rộng hơn */
 @media(min-width:1500px){
-  .app-main,.topbar,.tabs{max-width:1440px;}
-  .play-layout{grid-template-columns:minmax(0,var(--bw)) 380px;column-gap:32px;}
+  .play-layout{grid-template-columns:minmax(0,var(--bw)) minmax(400px, 640px);}
+}
+/* Bảng phụ (phân tích ván, biên bản, giải thích): chữ to hơn trên máy tính, dễ đọc khi ngồi xa màn */
+@media(min-width:900px){
+  .side-tab{font-size:15px;min-height:48px;}
+  .side-pane{padding:14px 16px;}
+  .side-pane .movelog,.play-side .movelog{font-size:15.5px;}
+  .movelog div{padding:4px 0;}
+  .review-detail{font-size:16.5px;line-height:1.6;padding:14px 16px;}
+  .review-detail .hint-text{font-size:15px;}
+  .rv-sum{font-size:16px;padding:10px 16px;}
+  .rv-sum .acc-num{font-size:28px;}
+  .rv-sum .cls-chip{font-size:14px;padding:5px 11px;}
+  #reviewChart .eval-svg,#masterChart .eval-svg{max-height:120px;}
+  .play-layout .hint-text{font-size:15px;}
+}
+@media(min-width:1900px){
+  .play-layout{grid-template-columns:minmax(0,var(--bw)) minmax(440px, 780px);}
+  .review-detail{font-size:19px;}
+  .side-pane .movelog,.play-side .movelog{font-size:18px;}
+}
+@media(min-width:1500px){
+  .side-tab{font-size:16px;}
+  .side-pane .movelog,.play-side .movelog{font-size:17px;}
+  .review-detail{font-size:18px;}
+  .review-detail .hint-text{font-size:16px;}
+  .rv-sum{font-size:17px;}
 }
 /* Nút phụ (Sao chép thế cờ, Đấu với máy từ thế này) gom vào "Thêm" */
 .tool-more{border-top:0;margin-top:6px;padding-top:0;}

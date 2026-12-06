@@ -253,3 +253,9 @@
 
 ## 2026-10-13 — Đổi nhạc nền sang 'Vô Ưu Tịnh Độ' (ZenMusics), người dùng xác nhận ĐÃ ĐƯỢC PHÉP
 - Cắt 6 phút từ giây thứ 2 (file gốc 86 phút), mono 32kHz 40kbps, loudnorm, fade vào 3s/ra 5s → src/assets/nhac-nen.mp3 (1.8MB), thay bài Relax TMD cũ. Giữ nguyên tên tệp/cách phát (preload none, lặp, thiếu tệp thì tự tắt).
+
+## 2026-12-06 — Bản máy tính không full chiều ngang, chữ phân tích ván nhỏ (người dùng báo)
+- Nguyên nhân: .app-main/.topbar/.tabs bị chặn max-width 1180px (1440px khi ≥1500px) → màn 1920 trống ~264px mỗi bên; cột bảng phụ cố định 320/380px, chữ review-detail 14,5px.
+- Sửa (src/style.css, ≥900px): max-width:none, lề --pg:clamp(24px,3vw,64px); cột bảng phụ minmax(340px,560px) → 400–640px (≥1500) → 440–780px (≥1900); chữ review-detail 16,5/18/19px, side-tab, movelog, rv-sum to hơn theo cỡ màn.
+- Bàn cờ vẫn bị giới hạn theo chiều cao màn (--bw ≤ 880px) nên màn 2560 vẫn còn khoảng trống hai bên cụm bàn+bảng (căn giữa) — chủ ý, KHÔNG kéo bàn cờ quá chiều cao màn.
+- Thử ảnh chụp bằng playwright: đăng ký qua registerUI (tên đăng nhập ≥ ~5 ký tự, 'v1' bị từ chối); mở phân tích bằng openReview(gameToRecord()) vì nút #aiReviewBtn ẩn khi ván chưa kết thúc.
