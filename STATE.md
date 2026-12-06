@@ -1,7 +1,7 @@
 # STATE — cập nhật lần cuối: 2026-12-06
 
 ## Đang làm
-Đã rà nội dung Phân tích ván sau một ván chơi hết (sửa nhãn xếp loại bị kéo dài thành thanh). Còn 3 điểm nội dung chờ người dùng quyết (xem MEMORY 2026-12-06).
+Đã sửa hết các vấn đề nội dung Phân tích ván tìm thấy sau ván chơi thật (độ chính xác, lỗi đắt nhất, ký hiệu t/s/g, câu chữ, lặp Tổng kết). Đã commit, chờ người dùng xem.
 
 ## Next step
 - Chờ góp ý tiếp.

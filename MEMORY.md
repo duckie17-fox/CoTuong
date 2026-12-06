@@ -272,3 +272,9 @@
   2) "Lỗi đắt nhất" có lúc chỉ xếp "Đáng ngờ" (ván 1: nước 38 X2-3, gắn "bước ngoặt") trong khi có 3 nước "Sai lầm nặng" → mâu thuẫn nhãn. Xảy ra khi thế đã thua (classifyPly nén điểm). Lời giải thích của nước đó cũng không nhắc nguy cơ bị chiếu bí.
   3) Ký hiệu "Xt-4", "Xt.1", "Xt.2" (Xe trước) xuất hiện trong chuỗi "Máy có thể đáp lại" mà không giải thích ở chỗ đó; ngoài ra "nước chuyển quân thầm lặng" nghe gượng (gợi ý: "nước đi chậm: không ăn, không chiếu, chưa tạo đe doạ").
 - Ngoài ra: Tổng kết và Nhận xét cả ván lặp nguyên "Thói quen cần luyện" (2 chỗ cùng nội dung).
+
+## 2026-12-06 — Đã sửa 3 vấn đề nội dung Phân tích ván (src/js/13-review.js, 05-coach.js)
+- Độ chính xác: summarizeAnalysis chỉ tính tới nước đầu tiên mà winChance(bestScore) ≤ LOST_WIN (-0.8, ≈ thua hơn một Xe), cần ≥ ACC_MIN_MOVES (5) nước; hiện "tính đến nước X, sau đó thế cờ đã thua hẳn" (an.accTo). Ván phân tích từ bản cũ được cập nhật lại a.accuracy khi mở (applyStoredAnalysis). KHÔNG tính cả những nước sau khi đã thua hẳn — chúng không "mất điểm" nên kéo độ chính xác lên ảo.
+- turningPoint (lỗi đắt nhất / "bước ngoặt"): xếp theo xếp loại (blunder>mistake>inacc) rồi tới mức tụt winChance; KHÔNG dùng p.loss điểm thô (khi đã thua hẳn điểm thô tụt mạnh dù cơ hội thắng không đổi → nhãn mâu thuẫn).
+- tsNote: tự thêm dòng giải thích khi ký hiệu có t/g/s thay số cột. "thầm lặng" → "đi chậm". Màn Tổng kết chỉ nhắc 1 thói quen + trỏ sang Nhận xét cả ván (không lặp danh sách). Dòng "nhưng vẫn thua" đổi lý do cho đúng: ván thua do vài nước sai lầm lớn, không phải do trung bình cộng.
+- 4 test mới trong test/review.test.js.

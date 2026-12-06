@@ -172,7 +172,7 @@ const Coach = (function(){
     const why=whyGood(board,move);
     if(why.length) return why.join('; ');
     const p=board[move.from[0]][move.from[1]];
-    return `nước chuyển quân thầm lặng: không ăn quân, không chiếu, không cứu quân nào và chưa tạo đe doạ gì`;
+    return `nước đi chậm: không ăn quân, không chiếu, không cứu quân nào và chưa tạo đe doạ gì`;
   }
   return {attackers, defenders, endangered, whyGood, whyBad, intent, threatText, plainMove, QUESTIONS, THINKING_STEPS, NAME};
 })();
