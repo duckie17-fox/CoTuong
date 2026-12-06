@@ -2,7 +2,7 @@
    BOOT
    ========================================================================= */
 function initSettings(){
-  // Giao diện Sáng / Tối / Theo máy (xq_theme; "Theo máy" = bỏ thuộc tính data-theme)
+  // Giao diện Sáng / Tối / Theo thiết bị (xq_theme; "Theo thiết bị" = bỏ thuộc tính data-theme)
   const th=$('#themeToggle');
   const applyTheme=v=>{
     if(v==='light'||v==='dark') document.documentElement.dataset.theme=v; else delete document.documentElement.dataset.theme;

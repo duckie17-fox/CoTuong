@@ -254,6 +254,30 @@
 ## 2026-10-13 — Đổi nhạc nền sang 'Vô Ưu Tịnh Độ' (ZenMusics), người dùng xác nhận ĐÃ ĐƯỢC PHÉP
 - Cắt 6 phút từ giây thứ 2 (file gốc 86 phút), mono 32kHz 40kbps, loudnorm, fade vào 3s/ra 5s → src/assets/nhac-nen.mp3 (1.8MB), thay bài Relax TMD cũ. Giữ nguyên tên tệp/cách phát (preload none, lặp, thiếu tệp thì tự tắt).
 
+## 2026-12-06 — Bản máy tính không full chiều ngang, chữ phân tích ván nhỏ (người dùng báo)
+- Nguyên nhân: .app-main/.topbar/.tabs bị chặn max-width 1180px (1440px khi ≥1500px) → màn 1920 trống ~264px mỗi bên; cột bảng phụ cố định 320/380px, chữ review-detail 14,5px.
+- Sửa (src/style.css, ≥900px): max-width:none, lề --pg:clamp(24px,3vw,64px); cột bảng phụ minmax(340px,560px) → 400–640px (≥1500) → 440–780px (≥1900); chữ review-detail 16,5/18/19px, side-tab, movelog, rv-sum to hơn theo cỡ màn.
+- Bàn cờ vẫn bị giới hạn theo chiều cao màn (--bw ≤ 880px) nên màn 2560 vẫn còn khoảng trống hai bên cụm bàn+bảng (căn giữa) — chủ ý, KHÔNG kéo bàn cờ quá chiều cao màn.
+- Thử ảnh chụp bằng playwright: đăng ký qua registerUI (tên đăng nhập ≥ ~5 ký tự, 'v1' bị từ chối); mở phân tích bằng openReview(gameToRecord()) vì nút #aiReviewBtn ẩn khi ván chưa kết thúc.
+
+## 2026-12-06 — Rà wording nút bấm
+- Trong app "máy" = đối thủ máy tính → KHÔNG đặt nhãn kiểu "Theo máy" cho giao diện (đổi thành "Theo thiết bị").
+- Thống nhất: nút bắt đầu ván với máy từ một thế luôn là "Đấu với máy từ thế này" (reviewPlayBtn trước đó là "Chơi lại từ thế này"). Nút phải có danh từ rõ: "Vào phòng", "Nhập tiến độ", "Danh sách chiến thuật".
+- Giữ nguyên có chủ ý: chính tả "Huỷ/hoà/Xoá" (cả app dùng một kiểu), "Đi lại" (thuật ngữ cờ = xin đi lại/takeback), "Lỗi tiếp theo (2/5)" trong khung chi tiết (có bộ đếm) so với "Lỗi tiếp" trên thanh nút hẹp.
+
+## 2026-12-06 — Rà Phân tích ván sau một ván chơi hết (3 ván thử, Đỏ = máy cấp 2 giả người, Đen = cấp 4)
+- ĐÃ SỬA: .tl-body (danh sách tổng quan) là flex column nên nhãn xếp loại (Đáng ngờ / Sai lầm…) bị kéo thành thanh dài với độ rộng lộn xộn → thêm align-items:flex-start.
+- CHƯA SỬA, chờ người dùng quyết:
+  1) Độ chính xác bị thổi phồng khi đã thua: 86% / 91% / 91% dù Thua bằng chiếu bí, vì sau khi đã bị thế thua hẳn, các nước còn lại gần như không mất điểm (đường thế cờ nằm sát đáy). Hiện chỉ có 1 dòng giải thích "nhiều nước tốt dồn lại" trong Nhận xét cả ván (13-review.js ~241), chưa đúng nguyên nhân. Hướng: tính độ chính xác chỉ tới khi thế cờ còn cứu được, hoặc hiển thị kèm "tính đến nước X".
+  2) "Lỗi đắt nhất" có lúc chỉ xếp "Đáng ngờ" (ván 1: nước 38 X2-3, gắn "bước ngoặt") trong khi có 3 nước "Sai lầm nặng" → mâu thuẫn nhãn. Xảy ra khi thế đã thua (classifyPly nén điểm). Lời giải thích của nước đó cũng không nhắc nguy cơ bị chiếu bí.
+  3) Ký hiệu "Xt-4", "Xt.1", "Xt.2" (Xe trước) xuất hiện trong chuỗi "Máy có thể đáp lại" mà không giải thích ở chỗ đó; ngoài ra "nước chuyển quân thầm lặng" nghe gượng (gợi ý: "nước đi chậm: không ăn, không chiếu, chưa tạo đe doạ").
+- Ngoài ra: Tổng kết và Nhận xét cả ván lặp nguyên "Thói quen cần luyện" (2 chỗ cùng nội dung).
+
+## 2026-12-06 — Đã sửa 3 vấn đề nội dung Phân tích ván (src/js/13-review.js, 05-coach.js)
+- Độ chính xác: summarizeAnalysis chỉ tính tới nước đầu tiên mà winChance(bestScore) ≤ LOST_WIN (-0.8, ≈ thua hơn một Xe), cần ≥ ACC_MIN_MOVES (5) nước; hiện "tính đến nước X, sau đó thế cờ đã thua hẳn" (an.accTo). Ván phân tích từ bản cũ được cập nhật lại a.accuracy khi mở (applyStoredAnalysis). KHÔNG tính cả những nước sau khi đã thua hẳn — chúng không "mất điểm" nên kéo độ chính xác lên ảo.
+- turningPoint (lỗi đắt nhất / "bước ngoặt"): xếp theo xếp loại (blunder>mistake>inacc) rồi tới mức tụt winChance; KHÔNG dùng p.loss điểm thô (khi đã thua hẳn điểm thô tụt mạnh dù cơ hội thắng không đổi → nhãn mâu thuẫn).
+- tsNote: tự thêm dòng giải thích khi ký hiệu có t/g/s thay số cột. "thầm lặng" → "đi chậm". Màn Tổng kết chỉ nhắc 1 thói quen + trỏ sang Nhận xét cả ván (không lặp danh sách). Dòng "nhưng vẫn thua" đổi lý do cho đúng: ván thua do vài nước sai lầm lớn, không phải do trung bình cộng.
+- 4 test mới trong test/review.test.js.
 ## 2026-11-28 — Trang Sát cục/Chiến thuật/Tàn cuộc bị khuất đáy trên laptop cao ~944px (người dùng gửi ảnh)
 - Nguyên nhân: --lbw (cỡ bàn ở .lesson-body) trừ 270px chiều cao, nhưng tiêu đề + nút Danh sách + thẻ ví dụ + chú thích chiếm ~330px → chú thích/nút Làm lại/Xem lời giải và hàng Trước/Tiếp tụt dưới mép màn, phải cuộn.
 - Sửa: --lbw trừ 335px (đo: 1548×944, 1366×768, 1920×969 đều vừa một màn); hàng .lesson-foot (Trước/Tiếp) chuyển vào cuối .lesson-text bằng JS ở 21/22/23 (cột trái đang trống; điện thoại vẫn position:fixed dính đáy).

@@ -1,10 +1,10 @@
-# STATE — cập nhật lần cuối: 2026-11-29
+# STATE — cập nhật lần cuối: 2026-12-06
 
 ## Đang làm
-PR #16 (review UX, 14 mục) đã merge vào main. PR #17 (bố cục: bàn cờ không khuất/không trôi khi cuộn ở Sát cục, Chiến thuật, Tàn cuộc, Phân tích ván, Ván danh thủ, đấu máy…) đã gộp main, build + test lại, chờ merge.
+Đã gộp main (PR #16 review UX, PR #17 bố cục) vào nhánh claude/affectionate-goldberg-5rk9ao: bản máy tính full chiều ngang + chữ phân tích to hơn, rà wording nút, sửa nội dung Phân tích ván. Đang mở PR vào main.
 
 ## Next step
-- Người dùng thử trên máy thật sau khi deploy; chờ góp ý tiếp.
+- Người dùng thử trên bản deploy sau khi merge; chờ góp ý tiếp.
 
 ## Blocker
 - Không.

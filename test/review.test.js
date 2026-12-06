@@ -129,3 +129,46 @@ test('nhãn bằng chữ (không ký hiệu), nước tốt có gợi ý hay hơ
   op.click();
   assert.equal(document.querySelector('#openingDetailCard').hidden, false);
 });
+
+test('"lỗi đắt nhất" (bước ngoặt) luôn là lỗi có xếp loại nặng nhất, khớp nhãn hiển thị', () => {
+  const { window, errs } = open();
+  const rank = { inacc: 1, mistake: 2, blunder: 3 };
+  const cls = window.eval('reviewErrors().map(p=>p.cls)');
+  const tpCls = window.eval('turningPoint().cls');
+  assert.equal(rank[tpCls], Math.max(...[...cls].map(c => rank[c])));
+  assert.ok(errs().length > 0);
+});
+
+test('độ chính xác chỉ tính tới khi thế cờ còn cứu được (thua hẳn rồi thì không kéo điểm lên ảo)', () => {
+  const { window } = open();
+  const r = JSON.parse(window.eval(`(() => {
+    const rec = { human: 'red' };
+    const mk = (k, best, played) => ({ k, color: k % 2 ? 'black' : 'red', cls: 'best', bestScore: best, played });
+    // 8 nước đầu hơi mất điểm, từ nước thứ 9 thế đã thua hẳn (-1500) và đi gì cũng "không mất điểm"
+    const early = [...Array(8)].map((_, i) => mk(i * 2, 0, -300));
+    const late = [...Array(20)].map((_, i) => mk(16 + i * 2, -1500, -1500));
+    const lostGame = summarizeAnalysis(rec, [...early, ...late], -2000);
+    const onlyEarly = summarizeAnalysis(rec, early, -2000);
+    const shortLoss = summarizeAnalysis(rec, [...early.slice(0, 3), ...late], -2000);   // thua quá sớm: không đủ nước để chấm riêng
+    return JSON.stringify({ lost: lostGame.accuracy, early: onlyEarly.accuracy, accTo: lostGame.accTo, noCut: onlyEarly.accTo, shortCut: shortLoss.accTo });
+  })()`));
+  assert.equal(r.lost, r.early, 'phần sau khi thua hẳn không được tính vào độ chính xác');
+  assert.equal(r.accTo, 9);
+  assert.equal(r.noCut, null);
+  assert.equal(r.shortCut, null);
+  assert.ok(r.lost < 80);
+});
+
+test('chú thích t/s/g chỉ hiện khi ký hiệu có chữ t/g/s thay số cột', () => {
+  const { window } = open();
+  assert.match(window.eval('tsNote("Máy <b>Xt-4</b> → Bạn <b>X2.1</b>")'), /Chữ.*thay cho số cột/);
+  assert.match(window.eval('tsNote("<b>Bg.1</b>")'), /Chữ/);
+  assert.equal(window.eval('tsNote("<b>X2-4</b> và <b>Tg5.1</b>")'), '');
+});
+
+test('màn Tổng kết chỉ nhắc 1 thói quen và trỏ sang "Nhận xét cả ván", không lặp cả danh sách', () => {
+  const { document, errs, det } = open();
+  for (let i = 0; i <= errs().length; i++) document.querySelector('#reviewNextMistake').click();
+  assert.equal(det().querySelectorAll('.lesson-list li').length, 1);
+  assert.match(txt(det()), /Nhận xét cả ván/);
+});

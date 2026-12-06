@@ -637,7 +637,7 @@ fieldset.setup-field legend{font-weight:800;font-size:14px;color:var(--ink);marg
 .tl-item:hover{border-color:var(--gold);}
 .tl-n .ic{width:14px;height:14px;color:var(--jade);}
 .tl-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;}
-.tl-body{display:flex;flex-direction:column;gap:3px;font-size:14px;}
+.tl-body{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:14px;min-width:0;}
 .tl-body small{color:var(--ink-soft);font-size:13px;}
 .tl-star{font-size:12px;font-weight:800;color:var(--gold);}
 .think-steps .purpose{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb, var(--jade) 10%, transparent);}
@@ -879,8 +879,12 @@ body.hdr-hide .app-header{top:calc(-1 * var(--hdr-h, 110px));}
 /* ---------- Bản máy tính: bàn cờ lớn hơn ---------- */
 @media(min-width:900px){
   .play-layout .board-card{padding:10px;}
-  .app-main{max-width:1180px;}
-  .topbar,.tabs{max-width:1180px;}
+  /* Toàn chiều ngang: bỏ khung cố định, chỉ chừa lề co giãn theo cỡ màn */
+  :root{--pg:clamp(24px, 3vw, 64px);}
+  .app-main,.topbar,.tabs{max-width:none;}
+  .app-main{padding-inline:var(--pg);}
+  .topbar{padding-inline:var(--pg);}
+  .tabs{padding-inline:calc(var(--pg) - 6px);}
 }
 /* Máy tính: bàn cờ chiếm cột trái trọn chiều cao; thanh người chơi, nút, trạng thái và bảng phụ dồn sang cột phải */
 @media(min-width:900px){
@@ -892,7 +896,7 @@ body.hdr-hide .app-header{top:calc(-1 * var(--hdr-h, 110px));}
   .play-layout > .play-board > .board-toolbar{margin-top:0;justify-content:flex-start;}
   .play-layout > .play-board > .board-caption{margin-top:0;text-align:left;}
   /* cỡ bàn theo chiều cao màn: bàn (tỉ lệ ~1:1.1) vừa khít dưới thanh trên đang dính */
-  .play-layout{--bw:max(420px, min(880px, calc((100vh - var(--sticky-top, 100px) - 30px) / 1.1)));grid-template-columns:minmax(0,var(--bw)) 320px;justify-content:center;column-gap:24px;}
+  .play-layout{--bw:max(420px, min(880px, calc((100vh - var(--sticky-top, 100px) - 30px) / 1.1)));grid-template-columns:minmax(0,var(--bw)) minmax(340px, 560px);justify-content:center;column-gap:clamp(24px, 2.5vw, 48px);}
   .play-layout .board-shell{max-width:var(--bw);}
   /* Mọi màn bàn cờ + bảng phụ (đấu máy, phòng Sa trường, khai cuộc, trainer, bài tập, ván danh thủ, phân tích):
      bàn cờ đứng yên dưới thanh trên khi cuộn; phần giải thích dài tự cuộn trong khung (cao theo màn)
@@ -1052,8 +1056,33 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
 @media (min-width:900px){ #aiSetupCard .setup-field, #aiSetupCard #aiStartBtn{max-width:620px;} #aiSetupCard .seg-radio{display:flex;} #aiSetupCard .seg-radio label{flex:1;text-align:center;} }
 /* Màn lớn: nới khung để bàn cờ to theo chiều cao màn, bảng phụ rộng hơn */
 @media(min-width:1500px){
-  .app-main,.topbar,.tabs{max-width:1440px;}
-  .play-layout{grid-template-columns:minmax(0,var(--bw)) 380px;column-gap:32px;}
+  .play-layout{grid-template-columns:minmax(0,var(--bw)) minmax(400px, 640px);}
+}
+/* Bảng phụ (phân tích ván, biên bản, giải thích): chữ to hơn trên máy tính, dễ đọc khi ngồi xa màn */
+@media(min-width:900px){
+  .side-tab{font-size:15px;min-height:48px;}
+  .side-pane{padding:14px 16px;}
+  .side-pane .movelog,.play-side .movelog{font-size:15.5px;}
+  .movelog div{padding:4px 0;}
+  .review-detail{font-size:16.5px;line-height:1.6;padding:14px 16px;}
+  .review-detail .hint-text{font-size:15px;}
+  .rv-sum{font-size:16px;padding:10px 16px;}
+  .rv-sum .acc-num{font-size:28px;}
+  .rv-sum .cls-chip{font-size:14px;padding:5px 11px;}
+  #reviewChart .eval-svg,#masterChart .eval-svg{max-height:120px;}
+  .play-layout .hint-text{font-size:15px;}
+}
+@media(min-width:1900px){
+  .play-layout{grid-template-columns:minmax(0,var(--bw)) minmax(440px, 780px);}
+  .review-detail{font-size:19px;}
+  .side-pane .movelog,.play-side .movelog{font-size:18px;}
+}
+@media(min-width:1500px){
+  .side-tab{font-size:16px;}
+  .side-pane .movelog,.play-side .movelog{font-size:17px;}
+  .review-detail{font-size:18px;}
+  .review-detail .hint-text{font-size:16px;}
+  .rv-sum{font-size:17px;}
 }
 /* Nút phụ (Sao chép thế cờ, Đấu với máy từ thế này) gom vào "Thêm" */
 .tool-more{border-top:0;margin-top:6px;padding-top:0;}
@@ -1398,7 +1427,7 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
         </div>
         <div id="reviewChart"></div>
         <details class="more-box tool-more"><summary>Thêm</summary><div class="btn-row">
-          <button type="button" class="btn btn-outline btn-sm" id="reviewPlayBtn" title="Chơi lại với máy từ thế ngay trước nước đang xem"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>Chơi lại từ thế này</button>
+          <button type="button" class="btn btn-outline btn-sm" id="reviewPlayBtn" title="Chơi lại với máy từ thế ngay trước nước đang xem"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>Đấu với máy từ thế này</button>
           <button type="button" class="btn btn-outline btn-sm" id="reviewFenBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>Sao chép thế cờ</button>
         </div></details>
       </div>
@@ -1442,7 +1471,7 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
     </div>
   </div>
   <div class="card" id="tacticDetailCard" hidden>
-    <button class="btn btn-outline" id="tacticBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách</button>
+    <button class="btn btn-outline" id="tacticBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách chiến thuật</button>
     <div id="tacticContent" class="mt10"></div>
   </div>
 </section>
@@ -1519,7 +1548,7 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
         <h2>Vào phòng</h2>
         <div class="ol-join-row">
           <input class="field" id="olJoinCode" spellcheck="false" autocapitalize="characters" placeholder="Mã phòng hoặc link" aria-label="Mã phòng hoặc link mời">
-          <button type="button" class="btn btn-jade" id="olJoin">Vào</button>
+          <button type="button" class="btn btn-jade" id="olJoin">Vào phòng</button>
         </div>
         <div class="hint-text small" id="olJoinMsg" aria-live="polite"></div>
       </div>
@@ -1654,7 +1683,7 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
       </div>
       <div class="settings-row"><span>Giao diện</span>
         <div class="seg" id="themeToggle" role="group" aria-label="Giao diện sáng hoặc tối">
-          <button type="button" data-theme-set="light">Sáng</button><button type="button" data-theme-set="dark">Tối</button><button type="button" data-theme-set="auto">Theo máy</button>
+          <button type="button" data-theme-set="light">Sáng</button><button type="button" data-theme-set="dark">Tối</button><button type="button" data-theme-set="auto">Theo thiết bị</button>
         </div>
       </div>
       <details class="more-box mt10"><summary>Dùng bàn phím</summary>
@@ -1673,7 +1702,7 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
       <label class="hint-text small mt10" for="progressText" style="display:block">Ở máy kia: dán mã (hoặc chọn tệp) rồi bấm Nhập.</label>
       <textarea id="progressText" class="progress-text" rows="3" spellcheck="false" placeholder='{"app":"co-tuong-nhap-mon",…}'></textarea>
       <div class="btn-row">
-        <button type="button" class="btn btn-primary btn-sm" id="progressImport"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-upload"></use></svg>Nhập</button>
+        <button type="button" class="btn btn-primary btn-sm" id="progressImport"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-upload"></use></svg>Nhập tiến độ</button>
         <label class="btn btn-outline btn-sm file-btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-folder"></use></svg>Chọn tệp<input type="file" id="progressFile" accept=".json,application/json"></label>
       </div>
       <p class="hint-text small" id="progressMsg" aria-live="polite"></p>
@@ -2897,7 +2926,7 @@ const Coach = (function(){
     const why=whyGood(board,move);
     if(why.length) return why.join('; ');
     const p=board[move.from[0]][move.from[1]];
-    return `nước chuyển quân thầm lặng: không ăn quân, không chiếu, không cứu quân nào và chưa tạo đe doạ gì`;
+    return `nước đi chậm: không ăn quân, không chiếu, không cứu quân nào và chưa tạo đe doạ gì`;
   }
   return {attackers, defenders, endangered, whyGood, whyBad, intent, threatText, plainMove, QUESTIONS, THINKING_STEPS, NAME};
 })();
@@ -4399,6 +4428,7 @@ function moveAccuracy(best, played){
   return Math.max(0, Math.min(100, 103.1668*Math.exp(-0.04354*d) - 3.1669));
 }
 const MATE_T = XQSearch.MATE-200;
+const LOST_WIN = -0.8, ACC_MIN_MOVES = 5;   // winChance ≤ -0.8 ≈ thua hơn một Xe; tối thiểu 5 nước mới đủ để chấm
 const clampScore = s => s>MATE_T ? 2000 : s<-MATE_T ? -2000 : Math.max(-1500,Math.min(1500,s));
 const PIECE_PTS = {G:0,A:2,E:2,H:4,R:9,C:4.5,S:1};
 
@@ -4453,9 +4483,14 @@ function buildAnalysis(rec, g, res){
 }
 function summarizeAnalysis(rec, plies, finalRed){
   const mine=plies.filter(p=>p.color===rec.human);
-  const acc = mine.length ? Math.round(mine.reduce((s,p)=>s+(p.cls==='book'?100:moveAccuracy(p.bestScore,p.played)),0)/mine.length) : 100;
+  // Khi thế cờ đã thua hẳn (kể cả nước tốt nhất cũng chỉ còn thua chậm hơn) thì các nước sau đó gần như không "mất điểm"
+  // nữa → nếu tính cả vào sẽ kéo độ chính xác lên ảo. Chỉ tính tới nước đầu tiên rơi vào thế đó (cần ≥ ACC_MIN_MOVES nước).
+  const lostAt = mine.findIndex(p=>winChance(p.bestScore)<=LOST_WIN);
+  const scored = lostAt>=ACC_MIN_MOVES ? mine.slice(0,lostAt) : mine;
+  const accTo = scored.length<mine.length ? moveNum(mine[lostAt].k) : null;   // "tính đến nước …" (null = tính cả ván)
+  const acc = scored.length ? Math.round(scored.reduce((s,p)=>s+(p.cls==='book'?100:moveAccuracy(p.bestScore,p.played)),0)/scored.length) : 100;
   const counts={}; for(const c in CLASS_INFO) counts[c]=mine.filter(p=>p.cls===c).length;
-  return {plies, finalRed, accuracy:acc, counts};
+  return {plies, finalRed, accuracy:acc, accTo, counts};
 }
 // Tên bên trong phân tích: người chơi là "Bạn", bên kia là "Máy"
 const sideName=(color)=> review.rec && color===review.rec.human ? 'Bạn' : review.rec && review.rec.online ? 'Đối thủ' : 'Máy';
@@ -4489,14 +4524,14 @@ function purposeHTML(board, move, pv){
     const main=it[0], extra=it.slice(1).map(x=>x.goal);
     return `<span class="purpose"><b>Mục đích:</b> ${esc(main.goal)}${extra.length?`; đồng thời ${esc(extra.join('; '))}`:''}.<br><b>Cách nghĩ:</b> ${esc(main.think)}</span>`;
   }
-  // Nước thầm lặng: xem nó chuẩn bị cho đòn nào ở nước sau
+  // Nước đi chậm (không ăn, không chiếu, không doạ): xem nó chuẩn bị cho đòn nào ở nước sau
   const line=pv||[];
   if(line.length>=3 && line[0].from+''===move.from+'' && line[0].to+''===move.to+''){
     const b1=Engine.applyMove(board,line[0]); const b2=b1[line[1].from[0]]&&b1[line[1].from[0]][line[1].from[1]] ? Engine.applyMove(b1,line[1]) : null;
     const nxt=line[2];
     if(b2 && b2[nxt.from[0]] && b2[nxt.from[0]][nxt.from[1]]){
       const fu=Coach.intent(b2,nxt);
-      if(fu.length) return `<span class="purpose"><b>Mục đích:</b> chuẩn bị — sau khi máy đáp <b>${esc(Notation.describe(b1,line[1]).short)}</b>, bạn có <b>${esc(Notation.describe(b2,nxt).short)}</b> để ${esc(fu[0].goal)}.<br><b>Cách nghĩ:</b> Nước thầm lặng tốt thường mở đường cho đòn ở nước sau. Hãy hỏi: “Nếu được đi thêm một nước nữa, mình muốn đi gì? Nước này có tạo điều kiện cho nước đó không?”</span>`;
+      if(fu.length) return `<span class="purpose"><b>Mục đích:</b> chuẩn bị — sau khi máy đáp <b>${esc(Notation.describe(b1,line[1]).short)}</b>, bạn có <b>${esc(Notation.describe(b2,nxt).short)}</b> để ${esc(fu[0].goal)}.<br><b>Cách nghĩ:</b> Nước đi chậm mà tốt thường mở đường cho đòn ở nước sau. Hãy hỏi: “Nếu được đi thêm một nước nữa, mình muốn đi gì? Nước này có tạo điều kiện cho nước đó không?”</span>`;
     }
   }
   const pc=board[move.from[0]][move.from[1]];
@@ -4504,7 +4539,11 @@ function purposeHTML(board, move, pv){
 }
 // Chênh lệch nhỏ giữa hai nước, nói bằng lời: "một chút", "khoảng 1–2 Tốt"…
 const diffWords = d => d<40 ? 'một chút' : lossWords(d).replace(/^thiệt [^,]*, cỡ /,'khoảng ');
-function explainPly(g, p){
+// Ký hiệu có t/s/g thay số cột ("Xt-4": Xe quân trước…) → thêm một dòng giải thích ngay chỗ đó
+const tsNote = h => /<b>(?:Tg|[SMTXPB])[tgs][.\/-]\d/.test(h)
+  ? '<p class="hint-text small">Chữ <b>t</b> / <b>g</b> / <b>s</b> thay cho số cột: quân <b>t</b>rước, <b>g</b>iữa, <b>s</b>au khi có hai quân cùng loại đứng chung một cột (ví dụ <b>Xt-4</b> là Xe đứng trước đi ngang sang cột 4).</p>' : '';
+function explainPly(g, p){ const h=explainPlyCore(g,p); return h+tsNote(h); }
+function explainPlyCore(g, p){
   const m=g.moves[p.k], before = p.k===0 ? g.start : g.boards[p.k-1], after=g.boards[p.k];
   const me=m.color, opp=Engine.otherColor(me);
   const bestTxt = p.bestMove ? Notation.describe(before,p.bestMove) : null;
@@ -4596,7 +4635,7 @@ function lessonsFrom(rec, g, an){
   const qCount={}; mine.forEach(p=>{ if(p.qKey && ERR_ALL.includes(p.cls)) qCount[p.qKey]=(qCount[p.qKey]||0)+1; });
   const topQ=Object.entries(qCount).sort((a,b)=>b[1]-a[1])[0];
   if(topQ && topQ[1]>=2) L.unshift(`Thói quen cần luyện nhất (${topQ[1]} lỗi): ${Coach.QUESTIONS[topQ[0]]}`);
-  if(an.accuracy>=85 && lost) L.push(`Độ chính xác ${an.accuracy}% nhưng vẫn thua: thường là do nhiều nước “tốt” nhưng chưa hay nhất dồn lại. Hãy xem mục “nước tốt nhưng vẫn có nước hay hơn” ở phần tổng quan.`);
+  if(an.accuracy>=85 && lost) L.push(`Độ chính xác ${an.accuracy}% nhưng vẫn thua: ván cờ thường do vài nước sai lầm lớn quyết định chứ không do trung bình cộng. Hãy xem kỹ các nước được đánh dấu “Sai lầm” trong phần tổng quan.`);
   if(!L.length) L.push('Ván cờ khá ổn. Hãy bấm vào các nước được đánh dấu màu để xem chỗ có thể cải thiện.');
   return L.slice(0,5);
 }
@@ -4740,6 +4779,10 @@ function applyStoredAnalysis(rec){
     p.cls=classifyPly({inBook:p.cls==='book', sameAsBest:same, best:p.bestScore, played:p.played, second:null});
   });
   review.an=summarizeAnalysis(rec, plies, a.finalRed);
+  if(a.accuracy!==review.an.accuracy){   // ván phân tích từ bản cũ: cập nhật độ chính xác theo cách tính mới để danh sách/thống kê khớp
+    a.accuracy=review.an.accuracy;
+    if(rec.online) Online.saveRecord(rec); else if(loadHistory().some(x=>x.id===rec.id)) upsertHistory(rec);
+  }
   $('#reviewProgress').hidden=true;
   reviewShowAnalysis();
 }
@@ -4750,7 +4793,11 @@ function reviewErrors(){
   const set = review.onlyBig ? ERR_BIG : ERR_ALL;
   return review.an ? review.an.plies.filter(p=>p.color===review.rec.human && set.includes(p.cls)) : [];
 }
-function turningPoint(){ const e=reviewErrors(); return e.length ? e.reduce((a,b)=>b.loss>a.loss?b:a) : null; }
+// Lỗi đắt nhất: xếp loại nặng hơn thắng; cùng loại thì lấy chỗ tụt "cơ hội thắng" nhiều hơn (không dùng điểm thô —
+// khi đã thua hẳn điểm thô vẫn tụt mạnh dù cơ hội thắng gần như không đổi, làm "lỗi đắt nhất" chỉ là "đáng ngờ")
+const ERR_RANK={inacc:1,mistake:2,blunder:3};
+const winDrop = p => Math.max(0, winChance(p.bestScore)-winChance(p.played));
+function turningPoint(){ const e=reviewErrors(); return e.length ? e.reduce((a,b)=> (ERR_RANK[b.cls]-ERR_RANK[a.cls] || winDrop(b)-winDrop(a)) > 0 ? b : a) : null; }
 function moveNo(k){ return `${Math.floor(k/2)+1}${k%2===0?'.':'...'}`; }
 const moveNum=k=>Math.floor(k/2)+1;   // dùng trong câu văn: "nước 12"
 function reviewShowAnalysis(){
@@ -4762,7 +4809,7 @@ function reviewShowAnalysis(){
   review.short = mine<SHORT_GAME;   // ván quá ngắn: không chấm % chính xác, không đoán phong cách, không vẽ biểu đồ
   $('#reviewSummary').innerHTML = review.short
     ? `<div class="rv-sum"><span>Ván ngắn (${mine} nước), chưa chấm điểm</span>${cnt}</div>`
-    : `<div class="rv-sum"><span class="acc-num">${an.accuracy}%</span><span class="hint-text small">chính xác</span>${cnt}</div>`;
+    : `<div class="rv-sum"><span class="acc-num">${an.accuracy}%</span><span class="hint-text small">chính xác${an.accTo?` · tính đến nước ${an.accTo}, sau đó thế cờ đã thua hẳn`:''}</span>${cnt}</div>`;
   $('#reviewMore').innerHTML = `<details class="more-box"><summary>Nhận xét cả ván</summary>
     ${review.short?`<p class="hint-text">Chơi từ ${SHORT_GAME} nước trở lên thì máy chấm độ chính xác và nhận xét lối chơi.</p>`
       :`<h3 class="side-h">Bài học rút ra</h3><ul class="lesson-list">${review.lessons.map(l=>`<li>${l}</li>`).join('')}</ul>${styleHTML(styleProfile(rec,g,an), an)}`}
@@ -4792,7 +4839,8 @@ function endHTML(){
   const rec=review.rec, errs=reviewErrors(), res=review.game.result;
   const resTxt = res ? Game.resultText(res) : 'Ván chưa kết thúc.';
   return `<p><b>Đã xem hết ${errs.length} lỗi.</b> ${esc(resTxt)}</p>
-    <h3 class="side-h">Thói quen cần luyện từ ván này</h3><ul class="lesson-list">${(review.lessons||[]).map(l=>`<li>${l}</li>`).join('')}</ul>
+    <h3 class="side-h">Thói quen cần luyện nhất</h3><ul class="lesson-list">${(review.lessons||[]).slice(0,1).map(l=>`<li>${l}</li>`).join('')}</ul>
+    ${review.short?'':'<p class="hint-text small">Còn phong cách chơi và các nhận xét khác ở mục “Nhận xét cả ván” (bấm “Thêm” phía trên).</p>'}
     <div class="btn-row mt10"><button type="button" class="btn btn-outline" id="rvRestart"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg>Xem lại từ đầu</button></div>`;
 }
 // Đoạn nối giữa hai lỗi: từ lỗi trước tới lỗi này bạn đi thế nào, thế cờ đang ra sao
@@ -8501,7 +8549,7 @@ function initAccount(){ Account.init(); }
    BOOT
    ========================================================================= */
 function initSettings(){
-  // Giao diện Sáng / Tối / Theo máy (xq_theme; "Theo máy" = bỏ thuộc tính data-theme)
+  // Giao diện Sáng / Tối / Theo thiết bị (xq_theme; "Theo thiết bị" = bỏ thuộc tính data-theme)
   const th=$('#themeToggle');
   const applyTheme=v=>{
     if(v==='light'||v==='dark') document.documentElement.dataset.theme=v; else delete document.documentElement.dataset.theme;
