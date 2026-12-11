@@ -103,7 +103,9 @@ function revealBoard(el, snap){
   // thanh người chơi phía trên bàn (đấu máy, Sa trường) cũng phải thấy
   const above = shell.previousElementSibling && shell.previousElementSibling.classList.contains('ol-player') ? shell.previousElementSibling : null;
   const rs=shell.getBoundingClientRect(), ra=above ? above.getBoundingClientRect() : rs;
-  const r={top:ra.top, bottom:rs.bottom, height:rs.bottom-ra.top};
+  // máy tính: thanh người chơi ở cột phải có thể nằm thấp hơn mép trên bàn cờ (dưới đầu màn) → lấy cái cao hơn
+  const top0=Math.min(ra.top, rs.top);
+  const r={top:top0, bottom:Math.max(rs.bottom, ra.bottom), height:Math.max(rs.bottom, ra.bottom)-top0};
   // điện thoại: cuộn xuống đủ xa thì ẩn thanh trên (xem initAutoHideHeader) → bàn cờ được sát mép trên.
   // Cuộn ít (< 60px) thì thanh trên vẫn hiện → phải chừa chỗ cho nó, kẻo che mất thanh người chơi.
   const hide = isPhone() && r.top>0 && (window.scrollY||0)+r.top-4>=60;

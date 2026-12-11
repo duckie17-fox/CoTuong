@@ -313,3 +313,15 @@
 - Bài học điện thoại: `LESSON_LEADS` (câu chốt) trên bàn cờ; mục lục là bảng nổi dưới thanh Bài trước/Bài tiếp (z-index 34 < 35 để nằm dưới thanh).
 - Link kết bạn `?ketban=<tên>`: `Online.appLink`, đã đăng nhập thì thông báo "Kết bạn", chưa thì mời tạo tài khoản rồi hỏi lại.
 - Nút nhạc trên đầu có chữ "Nhạc bật/tắt". "Đăng xuất mọi thiết bị" thành link phụ (kể cả máy này).
+
+## 2026-12-11 — Đợt rà UI/UX (nhánh claude/ui-ux-pass-dec11)
+- Máy tính ≥900px: vào khai cuộc/Tự đi lại/đấu máy/bài tập thì revealBoard cuộn bàn lên đầu → nút quay lại + tên + nhánh bị khuất dưới header. Sửa: bọc chúng trong `.play-head` đặt TRONG `.play-layout` (cột 2, ở trên thanh nút). Dưới 900px giữ thứ tự cũ.
+- revealBoard (07-ui-common.js) giờ lấy top = min(dải người chơi, bàn), bottom = max — vì trên máy tính dải người chơi có thể nằm thấp hơn đỉnh bàn.
+- Khai cuộc: tóm tắt/Ý chính/Bẫy/Tự đi lại chuyển vào `.play-extra` (cột phải); trên máy tính CTA "Tự đi lại" lên đầu bằng CSS order:-1 (DOM giữ nguyên để điện thoại không đổi thứ tự). Tab biên bản khai cuộc đổi "Các nước trong thế này" (cũ "Các nước đã đi" sai vì liệt kê cả nước chưa đi).
+- Học luật: chữ to hơn chỉ trong `.lesson-card` (15.5px, max 68ch; ≥1500px 17px) — KHÔNG áp cho .lesson-body chung vì phá vừa-một-màn của Chiến thuật/Sát cục/Tàn cuộc (PR #17).
+- Đấu máy: ≥1100px chia 2 cột (thiết lập | Các ván đã chơi).
+- Bài tập: `puzzleNo` đánh số theo đúng thứ tự hiển thị (độ khó rồi chỉ số) nên lưới hiện số 1, 2, 3 tăng dần; thẻ Bài hôm nay dùng `puzzleName` (có "· số n") cho khớp tên khi mở bài.
+- Điện thoại ≤600px: nút toolbar xếp dọc (icon trên chữ) — các nút chữ-trước-icon (#masterNext,#openingNext,#reviewNextMistake,#puzzleNextBtn) phải đặt `order:-1` cho .ic theo id; selector `.ic:last-child:not(:first-child)` KHÔNG ăn vì text node không tính là phần tử.
+- Chưa đổi: Ván danh thủ, Phân tích ván, phòng Sa trường (cần server).
+- Sa trường: tab "Đấu máy" đứng đầu, trước "Đấu người" (người dùng đồng ý 2026-12-11), khớp với việc lần đầu vào Sa trường mở Đấu máy.
+- CI e2e `ranked.e2e.js` (đoạn tải lại trang rồi chờ `[data-resume]`) từng đỏ một lần rồi xanh lại trên cùng commit aed85f8 → nhạy thời gian, không do giao diện.
