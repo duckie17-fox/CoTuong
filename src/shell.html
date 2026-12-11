@@ -118,10 +118,12 @@
   </div>
 
   <div class="card" id="openingDetailCard" hidden>
-    <button class="btn btn-outline" id="openingBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách khai cuộc</button>
-    <h2 id="openingTitle" class="mt10"></h2>
-    <div id="openingLines"></div>
     <div class="play-layout">
+      <div class="play-head">
+        <button class="btn btn-outline" id="openingBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách khai cuộc</button>
+        <h2 id="openingTitle" class="mt10"></h2>
+        <div id="openingLines"></div>
+      </div>
       <div class="play-board">
         <div class="board-shell board-card" id="openingBoardCard"><div id="openingBoard"></div></div>
         <div class="board-toolbar">
@@ -133,32 +135,37 @@
         <div id="openingCaption" class="board-caption caption-box" aria-live="polite"></div>
       </div>
       <div class="play-side side-panel" data-side-default="log">
-        <div class="side-tabs" role="tablist"><button type="button" class="side-tab" data-side-tab="log">Các nước đã đi</button></div>
+        <div class="side-tabs" role="tablist"><button type="button" class="side-tab" data-side-tab="log">Các nước trong thế này</button></div>
         <div class="side-pane" data-side-pane="log">
           <div class="movelog" id="openingLog"></div>
         </div>
       </div>
-    </div>
-    <div id="openingLineInfo" class="mt10"></div>
-    <p id="openingSummary" class="hint-text mt10"></p>
-    <div class="info-grid mt16">
-      <div class="info-box"><h3 id="openingIdeasH">Ý chính</h3><ul id="openingIdeas"></ul></div>
-      <div class="info-box warn"><h3 id="openingTrapsH">Bẫy thường gặp</h3><ul id="openingTraps"></ul></div>
-    </div>
-    <div class="trainer-cta mt16">
-      <div><b>Tự đi lại thế này</b><br><span class="hint-text">Bạn đi các nước của một bên, máy đi bên kia. Đi sai sẽ được nhắc ngay.</span></div>
-      <div class="btn-row"><button class="btn btn-primary" id="trainRedBtn">Cầm Đỏ</button><button class="btn btn-outline" id="trainBlackBtn">Cầm Đen</button></div>
-      <label class="toggle" id="trainMultiWrap"><input type="checkbox" id="trainMulti"> Máy chọn ngẫu nhiên một biến của thế này</label>
+      <!-- máy tính: cột phải dưới biên bản, ô "Tự đi lại" lên đầu (bàn cờ dính bên trái khi cuộn đọc); điện thoại: dưới biên bản như cũ -->
+      <div class="play-extra">
+        <div id="openingLineInfo" class="mt10"></div>
+        <p id="openingSummary" class="hint-text mt10"></p>
+        <div class="info-grid mt16">
+          <div class="info-box"><h3 id="openingIdeasH">Ý chính</h3><ul id="openingIdeas"></ul></div>
+          <div class="info-box warn"><h3 id="openingTrapsH">Bẫy thường gặp</h3><ul id="openingTraps"></ul></div>
+        </div>
+        <div class="trainer-cta mt16">
+          <div><b>Tự đi lại thế này</b><br><span class="hint-text">Bạn đi các nước của một bên, máy đi bên kia. Đi sai sẽ được nhắc ngay.</span></div>
+          <div class="btn-row"><button class="btn btn-primary" id="trainRedBtn">Cầm Đỏ</button><button class="btn btn-outline" id="trainBlackBtn">Cầm Đen</button></div>
+          <label class="toggle" id="trainMultiWrap"><input type="checkbox" id="trainMulti"> Máy chọn ngẫu nhiên một biến của thế này</label>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="card" id="trainerCard" hidden>
-    <button class="btn btn-outline" id="trainerBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Về thế khai cuộc</button>
-    <h2 id="trainerTitle" class="mt10"></h2>
-    <p id="trainerSide" class="hint-text"></p>
-    <div class="progress"><div class="progress-bar" id="trainerProgress"></div></div>
-    <div class="hint-text small mt10" id="trainerCount"></div>
-    <div class="play-layout mt10">
+    <div class="play-layout">
+      <div class="play-head">
+        <button class="btn btn-outline" id="trainerBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Về thế khai cuộc</button>
+        <h2 id="trainerTitle" class="mt10"></h2>
+        <p id="trainerSide" class="hint-text"></p>
+        <div class="progress"><div class="progress-bar" id="trainerProgress"></div></div>
+        <div class="hint-text small mt10" id="trainerCount"></div>
+      </div>
       <div class="play-board">
         <div class="board-shell board-card"><div id="trainerBoard"></div></div>
         <div class="board-toolbar">
@@ -181,6 +188,8 @@
 <section data-panel="may" hidden>
   <div class="card" id="aiSetupCard">
     <h2>Đấu với máy</h2>
+    <div class="ai-setup-cols">
+    <div class="ai-setup-main">
     <fieldset class="setup-field"><legend>Cấp độ</legend><div class="level-grid" id="aiLevelPicker"></div></fieldset>
     <fieldset class="setup-field"><legend>Bạn cầm quân</legend>
       <div class="seg-radio">
@@ -195,16 +204,20 @@
       <input class="field" id="fenInput" spellcheck="false" placeholder="rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w">
       <div class="btn-row mt10"><button type="button" class="btn btn-outline btn-sm" id="fenStartBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>Bắt đầu từ thế này</button><span class="hint-text small" id="fenMsg" aria-live="polite"></span></div>
     </details>
+    </div>
+    <div class="ai-setup-history">
     <h3 class="group-h mt16">Các ván đã chơi</h3>
     <div id="aiHistory"></div>
+    </div>
+    </div>
   </div>
 
   <div class="card" id="aiGameCard" hidden>
-    <div class="game-head">
-      <button class="btn btn-outline btn-sm" id="aiNewGameBtn" aria-label="Chọn cấp, ván mới" title="Chọn cấp, ván mới"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg><span class="btn-label">Chọn cấp</span></button>
-      <div class="game-title"><b>Đấu với máy</b> <span class="hint-text small" id="aiLevelTag"></span></div>
-    </div>
-    <div class="play-layout mt10">
+    <div class="play-layout">
+      <div class="play-head game-head">
+        <button class="btn btn-outline btn-sm" id="aiNewGameBtn" aria-label="Chọn cấp, ván mới" title="Chọn cấp, ván mới"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg><span class="btn-label">Chọn cấp</span></button>
+        <div class="game-title"><b>Đấu với máy</b> <span class="hint-text small" id="aiLevelTag"></span></div>
+      </div>
       <div class="play-board">
         <div class="ol-player" id="aiTop"></div>
         <div class="board-shell board-card" id="aiBoardCard">
@@ -318,10 +331,12 @@
   </div>
 
   <div class="card" id="puzzleDetailCard" hidden>
-    <button class="btn btn-outline" id="puzzleBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách bài tập</button>
-    <h2 id="puzzleTitle" class="mt10"></h2>
-    <div id="puzzleMeta"></div>
-    <div class="play-layout mt10">
+    <div class="play-layout">
+      <div class="play-head">
+        <button class="btn btn-outline" id="puzzleBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách bài tập</button>
+        <h2 id="puzzleTitle" class="mt10"></h2>
+        <div id="puzzleMeta"></div>
+      </div>
       <div class="play-board">
         <p id="puzzlePrompt" class="hint-text"></p>
         <div class="board-shell board-card" id="puzzleBoardCard">

@@ -194,7 +194,7 @@ function renderDailyCard(){
   const streak=Learn.streak();
   // chuỗi ngày luôn hiện (cả khi = 0) để người mới biết có nó; giọng nhẹ, không doạ mất chuỗi
   const sub=[done?'Đã xong hôm nay. Mai có bài mới!':'', streak?`Chuỗi ${streak} ngày liên tiếp`:'Làm mỗi ngày một bài để giữ chuỗi ngày'].filter(Boolean).join(' · ');
-  el.innerHTML=`<div class="daily-inner"><div><b>${icon('flame','daily-ic')}Bài hôm nay:</b> ${esc(p.title)}
+  el.innerHTML=`<div class="daily-inner"><div><b>${icon('flame','daily-ic')}Bài hôm nay:</b> ${esc(puzzleName(p))}
       <div class="hint-text small">${sub}</div></div>
     <button type="button" class="btn ${done?'btn-outline':'btn-primary'} btn-sm" id="dailyOpen">${done?'Xem lại':'Làm ngay'}</button></div>`;
   $('#dailyOpen',el).addEventListener('click',()=>{ pz.random=false; openPuzzle(p.id); });

@@ -9,13 +9,15 @@ function markPuzzleSolved(id){
   const done=getSolvedPuzzles();
   if(!done.includes(id)){ done.push(id); safeLS_set('xq_puzzles_solved', JSON.stringify(done)); }
 }
-// Bài trùng tên (vd. nhiều bài "Ăn Xe bị bỏ ngỏ") được đánh số theo thứ tự trong bộ bài để phân biệt
+// Bài trùng tên (vd. nhiều bài "Ăn Xe bị bỏ ngỏ") được đánh số để phân biệt — theo đúng thứ tự hiện trong danh sách
+// (dễ trước, rồi theo bộ bài) để số tăng dần khi đọc lưới bài, không nhảy "số 1, số 4, số 5"
 let PZ_NO=null;
 function puzzleNo(p){
   if(!PZ_NO){
     PZ_NO={}; const seen={}, count={};
-    PUZZLES.forEach(x=>{ count[x.title]=(count[x.title]||0)+1; });
-    PUZZLES.forEach(x=>{ if(count[x.title]>1){ seen[x.title]=(seen[x.title]||0)+1; PZ_NO[x.id]=seen[x.title]; } });
+    const ordered=PUZZLES.map((x,i)=>[x,i]).sort((a,b)=>a[0].difficulty-b[0].difficulty || a[1]-b[1]).map(x=>x[0]);
+    ordered.forEach(x=>{ count[x.title]=(count[x.title]||0)+1; });
+    ordered.forEach(x=>{ if(count[x.title]>1){ seen[x.title]=(seen[x.title]||0)+1; PZ_NO[x.id]=seen[x.title]; } });
   }
   return PZ_NO[p.id]||0;
 }

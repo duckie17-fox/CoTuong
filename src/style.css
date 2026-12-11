@@ -261,11 +261,16 @@ select.field, input.field{
   .lesson-body{--lbw:max(320px, min(700px, 56vw, calc((100vh - 335px) / 1.12)));
     grid-template-columns:minmax(0,1fr) var(--lbw);align-items:start;gap:22px;}
   .lesson-body .lesson-text p,.lesson-body .lesson-text ul,.lesson-body .lesson-text ol{font-size:14.5px;line-height:1.6;}
+  /* Học luật: chữ to hơn, dòng không quá dài (~68 ký tự) cho dễ đọc; các màn Chiến thuật/Sát cục/Tàn cuộc giữ cỡ cũ để vừa một màn laptop */
+  .lesson-card .lesson-body .lesson-text p,.lesson-card .lesson-body .lesson-text ul,.lesson-card .lesson-body .lesson-text ol{font-size:15.5px;line-height:1.65;max-width:68ch;}
   .lesson-body .lesson-text .lesson-head h3{font-size:18px;}
   .lesson-body .lesson-demos{min-width:0;}
   .lesson-text > .lesson-foot{margin-top:18px;}
   .lesson-body .lesson-demos{position:sticky;top:calc(var(--sticky-top, 100px) + 12px);}
+  /* lời dặn của ví dụ ("chạm vào…") là việc cần làm trên bàn cờ: rõ như chữ thường, không mờ như chú thích */
+  .lesson-card .lesson-demo-slot > .demo-cap{font-size:15px;color:var(--ink);font-weight:600;}
 }
+@media(min-width:1500px){ .lesson-card .lesson-body .lesson-text p,.lesson-card .lesson-body .lesson-text ul,.lesson-card .lesson-body .lesson-text ol{font-size:17px;} }
 @media(max-width:767px){
   .lesson-body .lesson-demos{order:-1;}
   .lesson-body .lesson-lead{order:-2;margin:0 0 -6px;font-weight:600;font-size:15px;line-height:1.5;padding:8px 12px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;}
@@ -398,6 +403,8 @@ select.field, input.field{
   .board-toolbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;}
   .board-toolbar .btn{flex-direction:column;gap:2px;padding:5px 2px;font-size:12px;min-height:50px;line-height:1.2;}
   .board-toolbar .tb-count{align-self:center;min-width:0;}
+  /* nút có mũi tên đứng sau chữ (Tiếp, Nước tiếp): đưa biểu tượng lên trên như các nút cạnh bên */
+  .board-toolbar .btn > .ic:last-child:not(:first-child){order:-1;}
   .puzzle-grid,.opening-grid{grid-template-columns:1fr;}
 }
 @media (max-width:360px){
@@ -898,7 +905,19 @@ body.hdr-hide .app-header{top:calc(-1 * var(--hdr-h, 110px));}
   #aiReviewCard .play-layout > .play-board > .board-shell{grid-row:1 / span 5;}
   #aiReviewCard .play-layout{grid-template-rows:repeat(4,min-content) minmax(0,1fr);}
   #aiReviewCard .play-layout > .side-panel{align-self:start;}
+  /* Đầu màn (nút quay lại, tên bài/thế, nhánh) và phần đọc thêm nằm ở cột phải: bàn cờ bắt đầu ngay mép trên của thẻ,
+     nên khi bàn cờ được cuộn vào giữa màn thì nút quay lại và tên bài vẫn thấy, không bị đẩy khuất dưới thanh trên */
+  .play-layout > .play-head,.play-layout > .play-extra{grid-column:2;min-width:0;}
+  .play-layout > .play-head > :first-child{margin-top:0;}
+  .play-extra{display:flex;flex-direction:column;}
+  .play-extra > *{margin-top:12px;}
+  .play-extra > :first-child{margin-top:0;}
+  .play-extra > :empty{display:none;}
+  .play-extra .info-grid{grid-template-columns:1fr;}
+  .play-extra .trainer-cta{order:-1;}   /* nút luyện thế này lên ngay dưới biên bản, không phải cuộn tìm */
 }
+/* Điện thoại / máy tính bảng dọc: đầu màn vẫn ở trên bàn cờ như cũ, chỉ giữ khoảng cách gọn */
+@media(max-width:899px){ .play-layout > .play-head{margin-bottom:-8px;} }
 
 /* ---------- Nền: điểm nhấn nhẹ kiểu cờ thủ — dấu vị trí quân như trên bàn cờ, mây cát tường ở hai góc ---------- */
 body::before,body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;}
@@ -1044,6 +1063,12 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
 .lvl-seg input{position:absolute;opacity:0;width:0;height:0;}
 .lvl-seg:has(input:focus-visible)::before{outline:2px solid var(--gold);outline-offset:2px;}
 @media (min-width:900px){ #aiSetupCard .lvl-card{max-width:620px;} }
+/* Máy tính rộng: chọn cấp bên trái, các ván đã chơi bên phải (không để nửa phải thẻ trống) */
+@media (min-width:1100px){
+  .ai-setup-cols{display:grid;grid-template-columns:minmax(0,620px) minmax(300px,1fr);column-gap:clamp(28px,3vw,56px);align-items:start;}
+  .ai-setup-history > .group-h:first-child{margin-top:0;}
+  .ai-setup-history{border-left:1px dashed var(--line);padding-left:clamp(20px,2.5vw,40px);}
+}
 @media (min-width:900px){ #aiSetupCard .setup-field, #aiSetupCard #aiStartBtn{max-width:620px;} #aiSetupCard .seg-radio{display:flex;} #aiSetupCard .seg-radio label{flex:1;text-align:center;} }
 /* Màn lớn: nới khung để bàn cờ to theo chiều cao màn, bảng phụ rộng hơn */
 @media(min-width:1500px){

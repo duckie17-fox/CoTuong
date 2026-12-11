@@ -270,11 +270,16 @@ select.field, input.field{
   .lesson-body{--lbw:max(320px, min(700px, 56vw, calc((100vh - 335px) / 1.12)));
     grid-template-columns:minmax(0,1fr) var(--lbw);align-items:start;gap:22px;}
   .lesson-body .lesson-text p,.lesson-body .lesson-text ul,.lesson-body .lesson-text ol{font-size:14.5px;line-height:1.6;}
+  /* Học luật: chữ to hơn, dòng không quá dài (~68 ký tự) cho dễ đọc; các màn Chiến thuật/Sát cục/Tàn cuộc giữ cỡ cũ để vừa một màn laptop */
+  .lesson-card .lesson-body .lesson-text p,.lesson-card .lesson-body .lesson-text ul,.lesson-card .lesson-body .lesson-text ol{font-size:15.5px;line-height:1.65;max-width:68ch;}
   .lesson-body .lesson-text .lesson-head h3{font-size:18px;}
   .lesson-body .lesson-demos{min-width:0;}
   .lesson-text > .lesson-foot{margin-top:18px;}
   .lesson-body .lesson-demos{position:sticky;top:calc(var(--sticky-top, 100px) + 12px);}
+  /* lời dặn của ví dụ ("chạm vào…") là việc cần làm trên bàn cờ: rõ như chữ thường, không mờ như chú thích */
+  .lesson-card .lesson-demo-slot > .demo-cap{font-size:15px;color:var(--ink);font-weight:600;}
 }
+@media(min-width:1500px){ .lesson-card .lesson-body .lesson-text p,.lesson-card .lesson-body .lesson-text ul,.lesson-card .lesson-body .lesson-text ol{font-size:17px;} }
 @media(max-width:767px){
   .lesson-body .lesson-demos{order:-1;}
   .lesson-body .lesson-lead{order:-2;margin:0 0 -6px;font-weight:600;font-size:15px;line-height:1.5;padding:8px 12px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;}
@@ -407,6 +412,8 @@ select.field, input.field{
   .board-toolbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;}
   .board-toolbar .btn{flex-direction:column;gap:2px;padding:5px 2px;font-size:12px;min-height:50px;line-height:1.2;}
   .board-toolbar .tb-count{align-self:center;min-width:0;}
+  /* nút có mũi tên đứng sau chữ (Tiếp, Nước tiếp): đưa biểu tượng lên trên như các nút cạnh bên */
+  .board-toolbar .btn > .ic:last-child:not(:first-child){order:-1;}
   .puzzle-grid,.opening-grid{grid-template-columns:1fr;}
 }
 @media (max-width:360px){
@@ -907,7 +914,19 @@ body.hdr-hide .app-header{top:calc(-1 * var(--hdr-h, 110px));}
   #aiReviewCard .play-layout > .play-board > .board-shell{grid-row:1 / span 5;}
   #aiReviewCard .play-layout{grid-template-rows:repeat(4,min-content) minmax(0,1fr);}
   #aiReviewCard .play-layout > .side-panel{align-self:start;}
+  /* Đầu màn (nút quay lại, tên bài/thế, nhánh) và phần đọc thêm nằm ở cột phải: bàn cờ bắt đầu ngay mép trên của thẻ,
+     nên khi bàn cờ được cuộn vào giữa màn thì nút quay lại và tên bài vẫn thấy, không bị đẩy khuất dưới thanh trên */
+  .play-layout > .play-head,.play-layout > .play-extra{grid-column:2;min-width:0;}
+  .play-layout > .play-head > :first-child{margin-top:0;}
+  .play-extra{display:flex;flex-direction:column;}
+  .play-extra > *{margin-top:12px;}
+  .play-extra > :first-child{margin-top:0;}
+  .play-extra > :empty{display:none;}
+  .play-extra .info-grid{grid-template-columns:1fr;}
+  .play-extra .trainer-cta{order:-1;}   /* nút luyện thế này lên ngay dưới biên bản, không phải cuộn tìm */
 }
+/* Điện thoại / máy tính bảng dọc: đầu màn vẫn ở trên bàn cờ như cũ, chỉ giữ khoảng cách gọn */
+@media(max-width:899px){ .play-layout > .play-head{margin-bottom:-8px;} }
 
 /* ---------- Nền: điểm nhấn nhẹ kiểu cờ thủ — dấu vị trí quân như trên bàn cờ, mây cát tường ở hai góc ---------- */
 body::before,body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;}
@@ -1053,6 +1072,12 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
 .lvl-seg input{position:absolute;opacity:0;width:0;height:0;}
 .lvl-seg:has(input:focus-visible)::before{outline:2px solid var(--gold);outline-offset:2px;}
 @media (min-width:900px){ #aiSetupCard .lvl-card{max-width:620px;} }
+/* Máy tính rộng: chọn cấp bên trái, các ván đã chơi bên phải (không để nửa phải thẻ trống) */
+@media (min-width:1100px){
+  .ai-setup-cols{display:grid;grid-template-columns:minmax(0,620px) minmax(300px,1fr);column-gap:clamp(28px,3vw,56px);align-items:start;}
+  .ai-setup-history > .group-h:first-child{margin-top:0;}
+  .ai-setup-history{border-left:1px dashed var(--line);padding-left:clamp(20px,2.5vw,40px);}
+}
 @media (min-width:900px){ #aiSetupCard .setup-field, #aiSetupCard #aiStartBtn{max-width:620px;} #aiSetupCard .seg-radio{display:flex;} #aiSetupCard .seg-radio label{flex:1;text-align:center;} }
 /* Màn lớn: nới khung để bàn cờ to theo chiều cao màn, bảng phụ rộng hơn */
 @media(min-width:1500px){
@@ -1289,10 +1314,12 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
   </div>
 
   <div class="card" id="openingDetailCard" hidden>
-    <button class="btn btn-outline" id="openingBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách khai cuộc</button>
-    <h2 id="openingTitle" class="mt10"></h2>
-    <div id="openingLines"></div>
     <div class="play-layout">
+      <div class="play-head">
+        <button class="btn btn-outline" id="openingBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách khai cuộc</button>
+        <h2 id="openingTitle" class="mt10"></h2>
+        <div id="openingLines"></div>
+      </div>
       <div class="play-board">
         <div class="board-shell board-card" id="openingBoardCard"><div id="openingBoard"></div></div>
         <div class="board-toolbar">
@@ -1304,32 +1331,37 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
         <div id="openingCaption" class="board-caption caption-box" aria-live="polite"></div>
       </div>
       <div class="play-side side-panel" data-side-default="log">
-        <div class="side-tabs" role="tablist"><button type="button" class="side-tab" data-side-tab="log">Các nước đã đi</button></div>
+        <div class="side-tabs" role="tablist"><button type="button" class="side-tab" data-side-tab="log">Các nước trong thế này</button></div>
         <div class="side-pane" data-side-pane="log">
           <div class="movelog" id="openingLog"></div>
         </div>
       </div>
-    </div>
-    <div id="openingLineInfo" class="mt10"></div>
-    <p id="openingSummary" class="hint-text mt10"></p>
-    <div class="info-grid mt16">
-      <div class="info-box"><h3 id="openingIdeasH">Ý chính</h3><ul id="openingIdeas"></ul></div>
-      <div class="info-box warn"><h3 id="openingTrapsH">Bẫy thường gặp</h3><ul id="openingTraps"></ul></div>
-    </div>
-    <div class="trainer-cta mt16">
-      <div><b>Tự đi lại thế này</b><br><span class="hint-text">Bạn đi các nước của một bên, máy đi bên kia. Đi sai sẽ được nhắc ngay.</span></div>
-      <div class="btn-row"><button class="btn btn-primary" id="trainRedBtn">Cầm Đỏ</button><button class="btn btn-outline" id="trainBlackBtn">Cầm Đen</button></div>
-      <label class="toggle" id="trainMultiWrap"><input type="checkbox" id="trainMulti"> Máy chọn ngẫu nhiên một biến của thế này</label>
+      <!-- máy tính: cột phải dưới biên bản, ô "Tự đi lại" lên đầu (bàn cờ dính bên trái khi cuộn đọc); điện thoại: dưới biên bản như cũ -->
+      <div class="play-extra">
+        <div id="openingLineInfo" class="mt10"></div>
+        <p id="openingSummary" class="hint-text mt10"></p>
+        <div class="info-grid mt16">
+          <div class="info-box"><h3 id="openingIdeasH">Ý chính</h3><ul id="openingIdeas"></ul></div>
+          <div class="info-box warn"><h3 id="openingTrapsH">Bẫy thường gặp</h3><ul id="openingTraps"></ul></div>
+        </div>
+        <div class="trainer-cta mt16">
+          <div><b>Tự đi lại thế này</b><br><span class="hint-text">Bạn đi các nước của một bên, máy đi bên kia. Đi sai sẽ được nhắc ngay.</span></div>
+          <div class="btn-row"><button class="btn btn-primary" id="trainRedBtn">Cầm Đỏ</button><button class="btn btn-outline" id="trainBlackBtn">Cầm Đen</button></div>
+          <label class="toggle" id="trainMultiWrap"><input type="checkbox" id="trainMulti"> Máy chọn ngẫu nhiên một biến của thế này</label>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="card" id="trainerCard" hidden>
-    <button class="btn btn-outline" id="trainerBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Về thế khai cuộc</button>
-    <h2 id="trainerTitle" class="mt10"></h2>
-    <p id="trainerSide" class="hint-text"></p>
-    <div class="progress"><div class="progress-bar" id="trainerProgress"></div></div>
-    <div class="hint-text small mt10" id="trainerCount"></div>
-    <div class="play-layout mt10">
+    <div class="play-layout">
+      <div class="play-head">
+        <button class="btn btn-outline" id="trainerBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Về thế khai cuộc</button>
+        <h2 id="trainerTitle" class="mt10"></h2>
+        <p id="trainerSide" class="hint-text"></p>
+        <div class="progress"><div class="progress-bar" id="trainerProgress"></div></div>
+        <div class="hint-text small mt10" id="trainerCount"></div>
+      </div>
       <div class="play-board">
         <div class="board-shell board-card"><div id="trainerBoard"></div></div>
         <div class="board-toolbar">
@@ -1352,6 +1384,8 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
 <section data-panel="may" hidden>
   <div class="card" id="aiSetupCard">
     <h2>Đấu với máy</h2>
+    <div class="ai-setup-cols">
+    <div class="ai-setup-main">
     <fieldset class="setup-field"><legend>Cấp độ</legend><div class="level-grid" id="aiLevelPicker"></div></fieldset>
     <fieldset class="setup-field"><legend>Bạn cầm quân</legend>
       <div class="seg-radio">
@@ -1366,16 +1400,20 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
       <input class="field" id="fenInput" spellcheck="false" placeholder="rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w">
       <div class="btn-row mt10"><button type="button" class="btn btn-outline btn-sm" id="fenStartBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>Bắt đầu từ thế này</button><span class="hint-text small" id="fenMsg" aria-live="polite"></span></div>
     </details>
+    </div>
+    <div class="ai-setup-history">
     <h3 class="group-h mt16">Các ván đã chơi</h3>
     <div id="aiHistory"></div>
+    </div>
+    </div>
   </div>
 
   <div class="card" id="aiGameCard" hidden>
-    <div class="game-head">
-      <button class="btn btn-outline btn-sm" id="aiNewGameBtn" aria-label="Chọn cấp, ván mới" title="Chọn cấp, ván mới"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg><span class="btn-label">Chọn cấp</span></button>
-      <div class="game-title"><b>Đấu với máy</b> <span class="hint-text small" id="aiLevelTag"></span></div>
-    </div>
-    <div class="play-layout mt10">
+    <div class="play-layout">
+      <div class="play-head game-head">
+        <button class="btn btn-outline btn-sm" id="aiNewGameBtn" aria-label="Chọn cấp, ván mới" title="Chọn cấp, ván mới"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg><span class="btn-label">Chọn cấp</span></button>
+        <div class="game-title"><b>Đấu với máy</b> <span class="hint-text small" id="aiLevelTag"></span></div>
+      </div>
       <div class="play-board">
         <div class="ol-player" id="aiTop"></div>
         <div class="board-shell board-card" id="aiBoardCard">
@@ -1489,10 +1527,12 @@ select.field:focus, input.field:focus, textarea:focus{outline:none;border-color:
   </div>
 
   <div class="card" id="puzzleDetailCard" hidden>
-    <button class="btn btn-outline" id="puzzleBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách bài tập</button>
-    <h2 id="puzzleTitle" class="mt10"></h2>
-    <div id="puzzleMeta"></div>
-    <div class="play-layout mt10">
+    <div class="play-layout">
+      <div class="play-head">
+        <button class="btn btn-outline" id="puzzleBackBtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>Danh sách bài tập</button>
+        <h2 id="puzzleTitle" class="mt10"></h2>
+        <div id="puzzleMeta"></div>
+      </div>
       <div class="play-board">
         <p id="puzzlePrompt" class="hint-text"></p>
         <div class="board-shell board-card" id="puzzleBoardCard">
@@ -3325,7 +3365,9 @@ function revealBoard(el, snap){
   // thanh người chơi phía trên bàn (đấu máy, Sa trường) cũng phải thấy
   const above = shell.previousElementSibling && shell.previousElementSibling.classList.contains('ol-player') ? shell.previousElementSibling : null;
   const rs=shell.getBoundingClientRect(), ra=above ? above.getBoundingClientRect() : rs;
-  const r={top:ra.top, bottom:rs.bottom, height:rs.bottom-ra.top};
+  // máy tính: thanh người chơi ở cột phải có thể nằm thấp hơn mép trên bàn cờ (dưới đầu màn) → lấy cái cao hơn
+  const top0=Math.min(ra.top, rs.top);
+  const r={top:top0, bottom:Math.max(rs.bottom, ra.bottom), height:Math.max(rs.bottom, ra.bottom)-top0};
   // điện thoại: cuộn xuống đủ xa thì ẩn thanh trên (xem initAutoHideHeader) → bàn cờ được sát mép trên.
   // Cuộn ít (< 60px) thì thanh trên vẫn hiện → phải chừa chỗ cho nó, kẻo che mất thanh người chơi.
   const hide = isPhone() && r.top>0 && (window.scrollY||0)+r.top-4>=60;
@@ -5211,13 +5253,15 @@ function markPuzzleSolved(id){
   const done=getSolvedPuzzles();
   if(!done.includes(id)){ done.push(id); safeLS_set('xq_puzzles_solved', JSON.stringify(done)); }
 }
-// Bài trùng tên (vd. nhiều bài "Ăn Xe bị bỏ ngỏ") được đánh số theo thứ tự trong bộ bài để phân biệt
+// Bài trùng tên (vd. nhiều bài "Ăn Xe bị bỏ ngỏ") được đánh số để phân biệt — theo đúng thứ tự hiện trong danh sách
+// (dễ trước, rồi theo bộ bài) để số tăng dần khi đọc lưới bài, không nhảy "số 1, số 4, số 5"
 let PZ_NO=null;
 function puzzleNo(p){
   if(!PZ_NO){
     PZ_NO={}; const seen={}, count={};
-    PUZZLES.forEach(x=>{ count[x.title]=(count[x.title]||0)+1; });
-    PUZZLES.forEach(x=>{ if(count[x.title]>1){ seen[x.title]=(seen[x.title]||0)+1; PZ_NO[x.id]=seen[x.title]; } });
+    const ordered=PUZZLES.map((x,i)=>[x,i]).sort((a,b)=>a[0].difficulty-b[0].difficulty || a[1]-b[1]).map(x=>x[0]);
+    ordered.forEach(x=>{ count[x.title]=(count[x.title]||0)+1; });
+    ordered.forEach(x=>{ if(count[x.title]>1){ seen[x.title]=(seen[x.title]||0)+1; PZ_NO[x.id]=seen[x.title]; } });
   }
   return PZ_NO[p.id]||0;
 }
@@ -7163,7 +7207,7 @@ function renderDailyCard(){
   const streak=Learn.streak();
   // chuỗi ngày luôn hiện (cả khi = 0) để người mới biết có nó; giọng nhẹ, không doạ mất chuỗi
   const sub=[done?'Đã xong hôm nay. Mai có bài mới!':'', streak?`Chuỗi ${streak} ngày liên tiếp`:'Làm mỗi ngày một bài để giữ chuỗi ngày'].filter(Boolean).join(' · ');
-  el.innerHTML=`<div class="daily-inner"><div><b>${icon('flame','daily-ic')}Bài hôm nay:</b> ${esc(p.title)}
+  el.innerHTML=`<div class="daily-inner"><div><b>${icon('flame','daily-ic')}Bài hôm nay:</b> ${esc(puzzleName(p))}
       <div class="hint-text small">${sub}</div></div>
     <button type="button" class="btn ${done?'btn-outline':'btn-primary'} btn-sm" id="dailyOpen">${done?'Xem lại':'Làm ngay'}</button></div>`;
   $('#dailyOpen',el).addEventListener('click',()=>{ pz.random=false; openPuzzle(p.id); });
