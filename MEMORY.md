@@ -323,3 +323,5 @@
 - Bài tập: `puzzleNo` đánh số theo đúng thứ tự hiển thị (độ khó rồi chỉ số) nên lưới hiện số 1, 2, 3 tăng dần; thẻ Bài hôm nay dùng `puzzleName` (có "· số n") cho khớp tên khi mở bài.
 - Điện thoại ≤600px: nút toolbar xếp dọc (icon trên chữ) — các nút chữ-trước-icon (#masterNext,#openingNext,#reviewNextMistake,#puzzleNextBtn) phải đặt `order:-1` cho .ic theo id; selector `.ic:last-child:not(:first-child)` KHÔNG ăn vì text node không tính là phần tử.
 - Chưa đổi: Ván danh thủ, Phân tích ván, phòng Sa trường (cần server).
+- Sa trường: tab "Đấu máy" đứng đầu, trước "Đấu người" (người dùng đồng ý 2026-12-11), khớp với việc lần đầu vào Sa trường mở Đấu máy.
+- CI e2e `ranked.e2e.js` (đoạn tải lại trang rồi chờ `[data-resume]`) từng đỏ một lần rồi xanh lại trên cùng commit aed85f8 → nhạy thời gian, không do giao diện.
