@@ -404,7 +404,7 @@ select.field, input.field{
   .board-toolbar .btn{flex-direction:column;gap:2px;padding:5px 2px;font-size:12px;min-height:50px;line-height:1.2;}
   .board-toolbar .tb-count{align-self:center;min-width:0;}
   /* nút có mũi tên đứng sau chữ (Tiếp, Nước tiếp): đưa biểu tượng lên trên như các nút cạnh bên */
-  .board-toolbar .btn > .ic:last-child:not(:first-child){order:-1;}
+  .board-toolbar :is(#masterNext,#openingNext,#reviewNextMistake,#puzzleNextBtn) > .ic{order:-1;}
   .puzzle-grid,.opening-grid{grid-template-columns:1fr;}
 }
 @media (max-width:360px){
